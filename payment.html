@@ -1,0 +1,1070 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>FreshMart | Secure Payment</title>
+    <link rel="icon" href ="freshmart.png" type="image/png">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', system-ui, -apple-system, sans-serif;
+            background: linear-gradient(145deg, #f0f4fa 0%, #e6edf6 100%);
+            color: #1e293b;
+            min-height: 100vh;
+        }
+
+        /* Premium Navbar */
+        .payment-nav {
+            background: #2c5f2d;
+            padding: 0 5%;
+            height: 72px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 6px 20px rgba(0,0,0,0.12);
+        }
+
+        .nav-brand {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            color: white;
+            font-weight: 700;
+            font-size: 1.3rem;
+            letter-spacing: -0.3px;
+        }
+
+        .nav-brand i {
+            font-size: 1.8rem;
+            filter: drop-shadow(0 2px 4px rgba(0,0,0,0.2));
+        }
+
+        .nav-back {
+            background: rgba(255,255,255,0.12);
+            padding: 8px 18px;
+            border-radius: 40px;
+            color: white;
+            text-decoration: none;
+            font-size: 0.85rem;
+            font-weight: 500;
+            transition: all 0.2s;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .nav-back:hover {
+            background: rgba(255,255,255,0.22);
+            transform: translateY(-2px);
+        }
+
+        /* Main Container */
+        .payment-container {
+            max-width: 1280px;
+            margin: 32px auto;
+            padding: 0 24px 60px;
+        }
+
+        /* Two Column Grid */
+        .payment-grid {
+            display: grid;
+            grid-template-columns: 1fr 0.9fr;
+            gap: 28px;
+        }
+
+        @media (max-width: 860px) {
+            .payment-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        /* Cards */
+        .card {
+            background: #ffffff;
+            border-radius: 28px;
+            box-shadow: 0 20px 35px -12px rgba(0,0,0,0.08);
+            overflow: hidden;
+            border: 1px solid rgba(21,73,119,0.08);
+            transition: transform 0.2s;
+        }
+
+        .card-header {
+            padding: 18px 24px;
+            background: linear-gradient(115deg, #fafcff, #ffffff);
+            border-bottom: 2px solid #eef2f8;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-weight: 700;
+            font-size: 1rem;
+            color: #2c5f2d;
+        }
+
+        .card-header i {
+            font-size: 1.2rem;
+            color: #ffb347;
+        }
+
+        .card-body {
+            padding: 24px;
+        }
+
+        /* Cart Items */
+        .cart-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 12px 0;
+            border-bottom: 1px dashed #e9edf2;
+        }
+
+        .cart-item:last-child {
+            border-bottom: none;
+        }
+
+        .item-info {
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+        }
+
+        .item-name {
+            font-weight: 600;
+            font-size: 0.9rem;
+        }
+
+        .item-meta {
+            font-size: 0.75rem;
+            color: #6c7e97;
+        }
+
+        .item-price {
+            font-weight: 700;
+            color: #2c5f2d;
+        }
+
+        .cart-total {
+            text-align: right;
+            font-size: 1.2rem;
+            font-weight: 800;
+            margin-top: 16px;
+            padding-top: 12px;
+            border-top: 2px solid #eef2f8;
+            color: #c83438;
+        }
+
+        /* Address Section */
+        .address-display {
+            background: #f8fafd;
+            border-radius: 20px;
+            padding: 18px;
+            margin-bottom: 16px;
+        }
+
+        .address-name {
+            font-weight: 700;
+            color: #2c5f2d;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .address-text {
+            font-size: 0.85rem;
+            color: #475569;
+            margin: 8px 0 6px;
+            line-height: 1.5;
+        }
+
+        .address-phone {
+            font-size: 0.8rem;
+            color: #2c5f2d;
+        }
+
+        .change-address-btn {
+            background: transparent;
+            border: 1.5px solid #2c5f2d;
+            padding: 6px 16px;
+            border-radius: 40px;
+            font-size: 0.75rem;
+            font-weight: 600;
+            color: #2c5f2d;
+            cursor: pointer;
+            transition: all 0.2s;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .change-address-btn:hover {
+            background: #2c5f2d;
+            color: white;
+        }
+
+        .address-form {
+            display: none;
+            margin-top: 20px;
+        }
+
+        .form-group {
+            margin-bottom: 16px;
+        }
+
+        .form-group label {
+            font-size: 0.75rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            color: #5b6e8c;
+            display: block;
+            margin-bottom: 6px;
+        }
+
+        .form-group input, .form-group textarea {
+            width: 100%;
+            padding: 12px 14px;
+            border: 1.5px solid #e2e8f0;
+            border-radius: 14px;
+            font-size: 0.85rem;
+            transition: all 0.2s;
+            background: #fefefe;
+        }
+
+        .form-group input:focus, .form-group textarea:focus {
+            outline: none;
+            border-color: #ffb347;
+            box-shadow: 0 0 0 3px rgba(255,180,71,0.1);
+        }
+
+        .save-address-btn {
+            background: #2c5f2d;
+            color: white;
+            border: none;
+            padding: 12px 20px;
+            border-radius: 40px;
+            font-weight: 600;
+            cursor: pointer;
+            width: 100%;
+            font-size: 0.85rem;
+        }
+
+        /* Payment Methods */
+        .payment-option {
+            margin-bottom: 12px;
+        }
+
+        .payment-radio {
+            display: none;
+        }
+
+        .payment-label {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            padding: 14px 18px;
+            border: 2px solid #e2e8f0;
+            border-radius: 18px;
+            cursor: pointer;
+            transition: all 0.2s;
+            background: #fafcff;
+        }
+
+        .payment-radio:checked + .payment-label {
+            border-color: #2c5f2d;
+            background: #f0f6fe;
+            box-shadow: 0 4px 12px rgba(21,73,119,0.08);
+        }
+
+        .payment-icon {
+            width: 44px;
+            height: 44px;
+            border-radius: 14px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.2rem;
+        }
+
+        .payment-icon.upi { background: linear-gradient(135deg, #6c3de8, #8b5cf6); color: white; }
+        .payment-icon.card { background: linear-gradient(135deg, #0ea5e9, #38bdf8); color: white; }
+        .payment-icon.cod { background: linear-gradient(135deg, #16a34a, #22c55e); color: white; }
+
+        .payment-details {
+            flex: 1;
+        }
+
+        .payment-name {
+            font-weight: 700;
+            font-size: 0.9rem;
+        }
+
+        .payment-desc {
+            font-size: 0.7rem;
+            color: #6c7e97;
+        }
+
+        .payment-check {
+            width: 22px;
+            height: 22px;
+            border-radius: 50%;
+            border: 2px solid #cbd5e1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.7rem;
+            color: transparent;
+        }
+
+        .payment-radio:checked + .payment-label .payment-check {
+            border-color: #2c5f2d;
+            background: #1ff822;
+            color: rgb(0, 0, 0);
+        }
+
+        /* Order Summary */
+        .summary-row {
+            display: flex;
+            justify-content: space-between;
+            padding: 12px 0;
+            font-size: 0.85rem;
+            border-bottom: 1px solid #edf2f7;
+        }
+
+        .summary-row.total {
+            border-bottom: none;
+            padding-top: 16px;
+            font-weight: 800;
+            font-size: 1.1rem;
+            color: #1e293b;
+        }
+
+        .summary-row.total .price {
+            color: #c83438;
+            font-size: 1.3rem;
+        }
+
+        .place-order-btn {
+            width: 100%;
+            margin-top: 24px;
+            background: linear-gradient(135deg, #c83438, #e04e52);
+            color: white;
+            border: none;
+            padding: 16px;
+            border-radius: 50px;
+            font-weight: 700;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: all 0.25s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+            box-shadow: 0 8px 20px rgba(200,52,56,0.25);
+        }
+
+        .place-order-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 14px 28px rgba(200,52,56,0.3);
+        }
+
+        /* UPI QR Modal */
+        .modal-overlay {
+            position: fixed;
+            inset: 0;
+            background: rgba(0,0,0,0.6);
+            backdrop-filter: blur(6px);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 1000;
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.3s;
+        }
+
+        .modal-overlay.active {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .qr-modal {
+            background: white;
+            border-radius: 32px;
+            max-width: 420px;
+            width: 90%;
+            padding: 28px;
+            text-align: center;
+            transform: scale(0.95);
+            transition: transform 0.25s;
+        }
+
+        .modal-overlay.active .qr-modal {
+            transform: scale(1);
+        }
+
+        .qr-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 16px;
+        }
+
+        .qr-header h3 {
+            color: #2c5f2d;
+        }
+
+        .qr-close {
+            background: #f1f5f9;
+            border: none;
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            cursor: pointer;
+        }
+
+        .qr-canvas {
+            background: white;
+            padding: 12px;
+            border-radius: 20px;
+            display: inline-block;
+            margin: 12px 0;
+            box-shadow: 0 6px 14px rgba(0,0,0,0.05);
+        }
+
+        .upi-id {
+            background: #f1f5f9;
+            padding: 10px;
+            border-radius: 12px;
+            font-size: 0.8rem;
+            margin: 12px 0;
+        }
+
+        .timer-badge {
+            font-size: 0.75rem;
+            color: #d97706;
+        }
+
+        .confirm-payment-btn {
+            background: #16a34a;
+            color: white;
+            border: none;
+            padding: 12px;
+            border-radius: 40px;
+            width: 100%;
+            font-weight: 600;
+            margin-top: 12px;
+            cursor: pointer;
+        }
+
+        /* Card Form */
+        .card-form {
+            display: none;
+            margin-top: 16px;
+            padding: 16px;
+            background: #f8fafd;
+            border-radius: 20px;
+        }
+
+        .card-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px;
+        }
+
+        /* Toast */
+        .toast-notification {
+            position: fixed;
+            bottom: 30px;
+            left: 50%;
+            transform: translateX(-50%) translateY(100px);
+            background: #1e293b;
+            color: white;
+            padding: 14px 28px;
+            border-radius: 60px;
+            font-weight: 500;
+            z-index: 1100;
+            transition: transform 0.3s;
+            box-shadow: 0 12px 25px rgba(0,0,0,0.2);
+        }
+
+        .toast-notification.show {
+            transform: translateX(-50%) translateY(0);
+        }
+
+        /* Confetti canvas */
+        #confetti-canvas {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 1050;
+        }
+
+        @media (max-width: 560px) {
+            .payment-container {
+                padding: 0 16px 40px;
+            }
+            .card-body {
+                padding: 18px;
+            }
+            .card-row {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<nav class="payment-nav">
+    <div class="nav-brand">
+        <img src="freshmart.png" width="60">
+        <span>FreshMart</span>
+    </div>
+    <a href="index.html" class="nav-back"><i class="fas fa-arrow-left"></i> Continue Shopping</a>
+</nav>
+
+<div class="payment-container">
+    <div class="payment-grid">
+        <!-- Left Column: Cart + Address + Payment -->
+        <div>
+            <!-- Cart Section -->
+            <div class="card" style="margin-bottom: 24px;">
+                <div class="card-header">
+                    <i class="fas fa-shopping-bag"></i> Your Cart
+                </div>
+                <div class="card-body">
+                    <div id="cart-items-container"></div>
+                    <div class="cart-total" id="cart-grand-total">Total: ₹0</div>
+                </div>
+            </div>
+
+            <!-- Address Section -->
+            <div class="card" style="margin-bottom: 24px;">
+                <div class="card-header">
+                    <i class="fas fa-location-dot"></i> Delivery Address
+                </div>
+                <div class="card-body">
+                    <div id="address-display-area">
+                        <div class="address-display" id="saved-address-card">
+                            <div class="address-name"><i class="fas fa-user-circle"></i> <span id="display-name">Not set</span></div>
+                            <div class="address-text" id="display-address">Please add your delivery address</div>
+                            <div class="address-phone" id="display-phone"></div>
+                        </div>
+                        <button class="change-address-btn" id="toggle-address-btn"><i class="fas fa-pen"></i> Change Address</button>
+                    </div>
+
+                    <div id="address-form-container" class="address-form">
+                        <div class="form-group">
+                            <label>Full Name</label>
+                            <input type="text" id="fullname-input" placeholder="Enter full name">
+                        </div>
+                        <div class="form-group">
+                            <label>Complete Address</label>
+                            <textarea id="address-input" rows="2" placeholder="House/Flat no., Street, City, PIN"></textarea>
+                        </div>
+                        <div class="form-group">
+                            <label>Phone Number</label>
+                            <input type="tel" id="phone-input" maxlength="10" placeholder="10-digit mobile number">
+                        </div>
+                        <button class="save-address-btn" id="save-address-btn"><i class="fas fa-save"></i> Save Address</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Payment Methods -->
+            <div class="card">
+                <div class="card-header">
+                    <i class="fas fa-credit-card"></i> Select Payment Method
+                </div>
+                <div class="card-body">
+                    <div class="payment-option">
+                        <input type="radio" name="paymentMethod" id="upi-option" class="payment-radio" value="UPI" checked>
+                        <label for="upi-option" class="payment-label">
+                            <div class="payment-icon upi"><i class="fas fa-mobile-alt"></i></div>
+                            <div class="payment-details"><div class="payment-name">UPI / QR Code</div><div class="payment-desc">Google Pay, PhonePe, Paytm</div></div>
+                            <div class="payment-check"><i class="fas fa-check"></i></div>
+                        </label>
+                    </div>
+                    <div class="payment-option">
+                        <input type="radio" name="paymentMethod" id="card-option" class="payment-radio" value="Card">
+                        <label for="card-option" class="payment-label">
+                            <div class="payment-icon card"><i class="fas fa-credit-card"></i></div>
+                            <div class="payment-details"><div class="payment-name">Debit / Credit Card</div><div class="payment-desc">Visa, Mastercard, RuPay</div></div>
+                            <div class="payment-check"><i class="fas fa-check"></i></div>
+                        </label>
+                    </div>
+                    <div class="payment-option">
+                        <input type="radio" name="paymentMethod" id="cod-option" class="payment-radio" value="COD">
+                        <label for="cod-option" class="payment-label">
+                            <div class="payment-icon cod"><i class="fas fa-money-bill-wave"></i></div>
+                            <div class="payment-details"><div class="payment-name">Cash on Delivery</div><div class="payment-desc">Pay when you receive</div></div>
+                            <div class="payment-check"><i class="fas fa-check"></i></div>
+                        </label>
+                    </div>
+
+                    <!-- Card Details Form (hidden initially) -->
+                    <div id="card-details-form" class="card-form">
+                        <div class="form-group">
+                            <label>Card Number</label>
+                            <input type="text" id="card-number" placeholder="1234 5678 9012 3456" maxlength="19">
+                        </div>
+                        <div class="card-row">
+                            <div class="form-group">
+                                <label>Expiry (MM/YY)</label>
+                                <input type="text" id="card-expiry" placeholder="MM/YY" maxlength="5">
+                            </div>
+                            <div class="form-group">
+                                <label>CVV</label>
+                                <input type="password" id="card-cvv" placeholder="123" maxlength="3">
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label>Cardholder Name</label>
+                            <input type="text" id="card-name" placeholder="Name on card">
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Right Column: Order Summary -->
+        <div>
+            <div class="card">
+                <div class="card-header">
+                    <i class="fas fa-receipt"></i> Order Summary
+                </div>
+                <div class="card-body">
+                    <div class="summary-row">
+                        <span>Items Subtotal</span>
+                        <span id="summary-subtotal">₹0</span>
+                    </div>
+                    <div class="summary-row">
+                        <span>Delivery Fee</span>
+                        <span id="summary-delivery">₹0</span>
+                    </div>
+                    <div class="summary-row total">
+                        <span>Total Payable</span>
+                        <span class="price" id="summary-total">₹0</span>
+                    </div>
+                    <button id="place-order-btn" class="place-order-btn">
+                        <i class="fas fa-lock"></i> Place Order & Pay
+                        <i class="fas fa-arrow-right"></i>
+                    </button>
+                    <div style="text-align: center; margin-top: 16px; font-size: 0.7rem; color: #6c7e97;">
+                        <i class="fas fa-shield-alt"></i> 100% Secure Payment
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- UPI QR Modal -->
+<div id="upi-modal" class="modal-overlay">
+    <div class="qr-modal">
+        <div class="qr-header">
+            <h3><i class="fas fa-qrcode"></i> Scan & Pay</h3>
+            <button class="qr-close" id="close-modal-btn"><i class="fas fa-times"></i></button>
+        </div>
+        <div class="qr-canvas">
+            <canvas id="qr-code-canvas" width="200" height="200"></canvas>
+        </div>
+        <div class="upi-id">
+            <i class="fas fa-phone-alt"></i> UPI ID: <strong id="upi-id-text">praveeneyy19-1@oksbi</strong>
+        </div>
+        <div class="timer-badge" id="qr-timer">⏱️ Valid for 10:00</div>
+        <button id="confirm-upi-payment" class="confirm-payment-btn"><i class="fas fa-check-circle"></i> I have completed payment</button>
+    </div>
+</div>
+
+<!-- Toast -->
+<div id="toast-msg" class="toast-notification"></div>
+<canvas id="confetti-canvas"></canvas>
+
+<script>
+    (function() {
+        // UPI Configuration
+        const UPI_ID = "praveeneyy19-1@oksbi";
+        const UPI_NAME = "Fresh Mart";
+
+        // DOM Elements
+        const cartContainer = document.getElementById("cart-items-container");
+        const cartGrandTotal = document.getElementById("cart-grand-total");
+        const summarySubtotal = document.getElementById("summary-subtotal");
+        const summaryDelivery = document.getElementById("summary-delivery");
+        const summaryTotal = document.getElementById("summary-total");
+        const placeOrderBtn = document.getElementById("place-order-btn");
+
+        // Address
+        const displayName = document.getElementById("display-name");
+        const displayAddress = document.getElementById("display-address");
+        const displayPhone = document.getElementById("display-phone");
+        const toggleBtn = document.getElementById("toggle-address-btn");
+        const addressForm = document.getElementById("address-form-container");
+        const fullnameInput = document.getElementById("fullname-input");
+        const addressInput = document.getElementById("address-input");
+        const phoneInput = document.getElementById("phone-input");
+        const saveAddressBtn = document.getElementById("save-address-btn");
+
+        // Payment
+        const upiRadio = document.getElementById("upi-option");
+        const cardRadio = document.getElementById("card-option");
+        const codRadio = document.getElementById("cod-option");
+        const cardDetailsForm = document.getElementById("card-details-form");
+
+        // UPI Modal
+        const upiModal = document.getElementById("upi-modal");
+        const closeModalBtn = document.getElementById("close-modal-btn");
+        const confirmUpiBtn = document.getElementById("confirm-upi-payment");
+        const qrCanvas = document.getElementById("qr-code-canvas");
+        const qrTimerSpan = document.getElementById("qr-timer");
+
+        let cartItems = [];
+        let itemsSubtotal = 0;
+        let deliveryFee = 0;
+        let totalAmount = 0;
+        let timerInterval = null;
+        let pendingOrderData = null;
+
+        // Show/hide card form
+        function toggleCardForm() {
+            if (cardRadio && cardRadio.checked) {
+                cardDetailsForm.style.display = "block";
+            } else {
+                cardDetailsForm.style.display = "none";
+            }
+        }
+
+        if (cardRadio) cardRadio.addEventListener("change", toggleCardForm);
+        if (upiRadio) upiRadio.addEventListener("change", toggleCardForm);
+        if (codRadio) codRadio.addEventListener("change", toggleCardForm);
+
+        // Helper: Load Cart
+        function loadCart() {
+            try {
+                const stored = localStorage.getItem("savedCart") || localStorage.getItem("cartItems");
+                if (stored && stored !== "undefined") {
+                    cartItems = JSON.parse(stored);
+                }
+                if (!Array.isArray(cartItems)) cartItems = [];
+            } catch(e) { cartItems = []; }
+            renderCartUI();
+        }
+
+        function renderCartUI() {
+            if (!cartContainer) return;
+            if (cartItems.length === 0) {
+                cartContainer.innerHTML = `<div style="text-align:center; padding: 20px; color:#8ba0bc;"><i class="fas fa-box-open"></i> Your cart is empty</div>`;
+                itemsSubtotal = 0;
+            } else {
+                let html = "";
+                itemsSubtotal = 0;
+                cartItems.forEach(item => {
+                    const qty = item.qty || item.quantity || 1;
+                    const price = item.price || 0;
+                    const itemTotal = price * qty;
+                    itemsSubtotal += itemTotal;
+                    html += `
+                        <div class="cart-item">
+                            <div class="item-info">
+                                <div class="item-name">${escapeHtml(item.name || "Product")}</div>
+                                <div class="item-meta">Qty: ${qty} × ₹${price}</div>
+                            </div>
+                            <div class="item-price">₹${itemTotal}</div>
+                        </div>
+                    `;
+                });
+                cartContainer.innerHTML = html;
+            }
+
+            deliveryFee = itemsSubtotal > 0 && itemsSubtotal < 100 ? 34 : 0;
+            totalAmount = itemsSubtotal + deliveryFee;
+
+            if (summarySubtotal) summarySubtotal.innerText = `₹${itemsSubtotal}`;
+            if (summaryDelivery) summaryDelivery.innerText = `₹${deliveryFee}`;
+            if (summaryTotal) summaryTotal.innerText = `₹${totalAmount}`;
+            if (cartGrandTotal) cartGrandTotal.innerText = `Total: ₹${totalAmount}`;
+        }
+
+        // Address Management
+        function loadSavedAddress() {
+            const name = sessionStorage.getItem("checkout_name");
+            const addr = sessionStorage.getItem("checkout_address");
+            const phone = sessionStorage.getItem("checkout_phone");
+            if (name && addr && phone) {
+                displayName.innerText = name;
+                displayAddress.innerText = addr;
+                displayPhone.innerHTML = `<i class="fas fa-phone-alt"></i> ${phone}`;
+                addressForm.style.display = "none";
+            } else {
+                displayName.innerText = "Not provided";
+                displayAddress.innerText = "Please add your delivery address";
+                displayPhone.innerHTML = "";
+                addressForm.style.display = "block";
+            }
+        }
+
+        function saveAddress() {
+            const name = fullnameInput.value.trim();
+            const addr = addressInput.value.trim();
+            const phone = phoneInput.value.trim();
+            if (!name || !addr || !phone) {
+                showToast("Please fill all address fields", "warning");
+                return;
+            }
+            if (!/^\d{10}$/.test(phone)) {
+                showToast("Enter a valid 10-digit phone number", "warning");
+                return;
+            }
+            sessionStorage.setItem("checkout_name", name);
+            sessionStorage.setItem("checkout_address", addr);
+            sessionStorage.setItem("checkout_phone", phone);
+            loadSavedAddress();
+            showToast("Address saved successfully", "success");
+        }
+
+        toggleBtn?.addEventListener("click", () => {
+            if (addressForm.style.display === "none") {
+                addressForm.style.display = "block";
+                fullnameInput.value = sessionStorage.getItem("checkout_name") || "";
+                addressInput.value = sessionStorage.getItem("checkout_address") || "";
+                phoneInput.value = sessionStorage.getItem("checkout_phone") || "";
+            } else {
+                addressForm.style.display = "none";
+            }
+        });
+        saveAddressBtn?.addEventListener("click", saveAddress);
+
+        // QR Generation
+        function generateQRCode(text, canvas) {
+            const url = `https://api.qrserver.com/v1/create-qr-code/?size=200x200&data=${encodeURIComponent(text)}&color=154977&bgcolor=ffffff&margin=10`;
+            const img = new Image();
+            img.crossOrigin = "anonymous";
+            img.onload = () => {
+                const ctx = canvas.getContext("2d");
+                ctx.clearRect(0, 0, 200, 200);
+                ctx.drawImage(img, 0, 0, 200, 200);
+            };
+            img.onerror = () => {
+                const ctx = canvas.getContext("2d");
+                ctx.fillStyle = "#f0f4f8";
+                ctx.fillRect(0, 0, 200, 200);
+                ctx.fillStyle = "#154977";
+                ctx.font = "bold 12px Inter";
+                ctx.textAlign = "center";
+                ctx.fillText("QR Unavailable", 100, 100);
+            };
+            img.src = url;
+        }
+
+        function startTimer(seconds, element) {
+            if (timerInterval) clearInterval(timerInterval);
+            let remaining = seconds;
+            const update = () => {
+                const mins = Math.floor(remaining / 60).toString().padStart(2, '0');
+                const secs = (remaining % 60).toString().padStart(2, '0');
+                element.innerText = `⏱️ Valid for ${mins}:${secs}`;
+                if (remaining <= 0) {
+                    clearInterval(timerInterval);
+                    element.innerText = "⏰ QR expired, please refresh";
+                }
+                remaining--;
+            };
+            update();
+            timerInterval = setInterval(update, 1000);
+        }
+
+        function openUpiModal(amount) {
+            const upiLink = `upi://pay?pa=${UPI_ID}&pn=${encodeURIComponent(UPI_NAME)}&am=${amount}&cu=INR&tn=FreshMart%20Order`;
+            generateQRCode(upiLink, qrCanvas);
+            startTimer(600, qrTimerSpan);
+            upiModal.classList.add("active");
+        }
+
+        function closeUpiModal() {
+            upiModal.classList.remove("active");
+            if (timerInterval) clearInterval(timerInterval);
+        }
+
+        // Confetti Effect
+        function startConfetti() {
+            const canvas = document.getElementById("confetti-canvas");
+            if (!canvas) return;
+            const ctx = canvas.getContext("2d");
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+            const particles = [];
+            for (let i = 0; i < 120; i++) {
+                particles.push({
+                    x: Math.random() * canvas.width,
+                    y: Math.random() * canvas.height - canvas.height,
+                    size: Math.random() * 6 + 3,
+                    speedY: Math.random() * 5 + 4,
+                    speedX: Math.random() * 2 - 1,
+                    color: `hsl(${Math.random() * 360}, 80%, 55%)`
+                });
+            }
+            function draw() {
+                if (!ctx) return;
+                ctx.clearRect(0, 0, canvas.width, canvas.height);
+                let stillActive = false;
+                for (let p of particles) {
+                    p.y += p.speedY;
+                    p.x += p.speedX;
+                    if (p.y < canvas.height) stillActive = true;
+                    ctx.fillStyle = p.color;
+                    ctx.fillRect(p.x, p.y, p.size, p.size);
+                }
+                if (stillActive) requestAnimationFrame(draw);
+                else ctx.clearRect(0, 0, canvas.width, canvas.height);
+            }
+            draw();
+            setTimeout(() => { if (ctx) ctx.clearRect(0, 0, canvas.width, canvas.height); }, 2500);
+        }
+
+        function showToast(msg, type = "info") {
+            const toast = document.getElementById("toast-msg");
+            toast.innerText = msg;
+            toast.style.background = type === "success" ? "#16a34a" : "#c83438";
+            toast.classList.add("show");
+            setTimeout(() => toast.classList.remove("show"), 2500);
+        }
+
+        function playSound() {
+            try {
+                const audio = new Audio('data:audio/wav;base64,U3RlYWx0aCBzb3VuZCBub3QgYXZhaWxhYmxl');
+                audio.play().catch(()=>{});
+            } catch(e) {}
+        }
+
+        // Validate Card Details
+        function validateCardDetails() {
+            const cardNum = document.getElementById("card-number")?.value.replace(/\s/g, '');
+            const expiry = document.getElementById("card-expiry")?.value;
+            const cvv = document.getElementById("card-cvv")?.value;
+            const cardName = document.getElementById("card-name")?.value.trim();
+
+            if (!cardNum || cardNum.length < 15) {
+                showToast("Please enter valid card number", "warning");
+                return false;
+            }
+            if (!expiry || !expiry.match(/^(0[1-9]|1[0-2])\/\d{2}$/)) {
+                showToast("Enter valid expiry date (MM/YY)", "warning");
+                return false;
+            }
+            if (!cvv || cvv.length < 3) {
+                showToast("Enter valid CVV", "warning");
+                return false;
+            }
+            if (!cardName) {
+                showToast("Enter cardholder name", "warning");
+                return false;
+            }
+            return true;
+        }
+
+        // Finalize Order
+        function finalizeOrder(paymentMethod, total) {
+            const name = sessionStorage.getItem("checkout_name");
+            const address = sessionStorage.getItem("checkout_address");
+            const phone = sessionStorage.getItem("checkout_phone");
+            if (!name || !address || !phone) {
+                showToast("Please add delivery address", "warning");
+                return false;
+            }
+            const orderId = "PK" + Date.now() + Math.floor(Math.random() * 1000);
+            const orderDate = new Date().toLocaleString();
+            const formattedItems = cartItems.map(it => ({ name: it.name, price: it.price, quantity: it.qty || 1 }));
+            const newOrder = {
+                orderId, customerName: name, customerPhone: phone, customerAddress: address,
+                items: formattedItems, itemsPrice: itemsSubtotal, deliveryCharge: deliveryFee,
+                total: total, paymentMethod: paymentMethod, orderDate, status: paymentMethod === "COD" ? "Pending" : "Processing"
+            };
+            let orders = JSON.parse(localStorage.getItem("orders") || "[]");
+            if (!Array.isArray(orders)) orders = [];
+            orders.push(newOrder);
+            localStorage.setItem("orders", JSON.stringify(orders));
+            localStorage.setItem("receiptData", JSON.stringify(newOrder));
+            localStorage.setItem("currentReceipt", JSON.stringify(newOrder));
+            localStorage.removeItem("savedCart");
+            localStorage.removeItem("cartItems");
+
+            if (paymentMethod === "UPI" || paymentMethod === "Card") {
+                showToast("🎉 Payment Successful! Order confirmed.", "success");
+                playSound();
+                startConfetti();
+            } else {
+                showToast(`✅ Order placed! Pay ₹${total} on delivery.`, "success");
+            }
+
+            setTimeout(() => { window.location.href = "tracking.html"; }, 1800);
+            return true;
+        }
+
+        // Place Order Handler
+        placeOrderBtn?.addEventListener("click", () => {
+            if (cartItems.length === 0) {
+                showToast("Your cart is empty. Add items first.", "warning");
+                return;
+            }
+            const name = sessionStorage.getItem("checkout_name");
+            const address = sessionStorage.getItem("checkout_address");
+            const phone = sessionStorage.getItem("checkout_phone");
+            if (!name || !address || !phone) {
+                showToast("Please complete your delivery address", "warning");
+                if (addressForm) addressForm.style.display = "block";
+                return;
+            }
+
+            const selectedMethod = document.querySelector('input[name="paymentMethod"]:checked')?.value;
+            if (!selectedMethod) { showToast("Select a payment method", "warning"); return; }
+
+            if (selectedMethod === "UPI") {
+                openUpiModal(totalAmount);
+                pendingOrderData = { method: "UPI", total: totalAmount };
+            } else if (selectedMethod === "Card") {
+                if (validateCardDetails()) {
+                    finalizeOrder("Card", totalAmount);
+                }
+            } else if (selectedMethod === "COD") {
+                finalizeOrder("COD", totalAmount);
+            }
+        });
+
+        confirmUpiBtn?.addEventListener("click", () => {
+            closeUpiModal();
+            if (pendingOrderData) finalizeOrder("UPI", pendingOrderData.total);
+        });
+        closeModalBtn?.addEventListener("click", closeUpiModal);
+        upiModal?.addEventListener("click", (e) => { if (e.target === upiModal) closeUpiModal(); });
+
+        // Format card number input
+        const cardNumberInput = document.getElementById("card-number");
+        if (cardNumberInput) {
+            cardNumberInput.addEventListener("input", (e) => {
+                let value = e.target.value.replace(/\s/g, '');
+                if (value.length > 16) value = value.slice(0, 16);
+                let formatted = value.match(/.{1,4}/g)?.join(' ') || value;
+                e.target.value = formatted;
+            });
+        }
+
+        function escapeHtml(str) { if(!str) return ""; return str.replace(/[&<>]/g, function(m){ if(m==='&') return '&amp;'; if(m==='<') return '&lt;'; if(m==='>') return '&gt;'; return m;}); }
+
+        // Init
+        loadCart();
+        loadSavedAddress();
+        toggleCardForm();
+    })();
+</script>
+</body>
+</html>

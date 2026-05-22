@@ -1,0 +1,631 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>FreshMart | Login - Online Grocery Shopping</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Roboto, 'Helvetica Neue', sans-serif;
+        }
+
+        body {
+            min-height: 100vh;
+            background: linear-gradient(135deg, #2c5f2d 0%, #1e3a1e 100%);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 1rem;
+            position: relative;
+        }
+
+        /* Background pattern */
+        body::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" opacity="0.05"><path fill="white" d="M10,10 L20,5 L30,10 L40,5 L50,10 L60,5 L70,10 L80,5 L90,10 L95,20 L90,30 L95,40 L90,50 L95,60 L90,70 L95,80 L90,90 L80,95 L70,90 L60,95 L50,90 L40,95 L30,90 L20,95 L10,90 L5,80 L10,70 L5,60 L10,50 L5,40 L10,30 L5,20 Z"/></svg>');
+            background-repeat: repeat;
+            background-size: 30px;
+            pointer-events: none;
+        }
+
+        /* Main Login Container */
+        .login-container {
+            width: 100%;
+            max-width: 480px;
+            z-index: 10;
+        }
+
+        /* Brand Header */
+        .brand-header {
+            text-align: center;
+            margin-bottom: 2rem;
+            animation: fadeInDown 0.5s ease;
+        }
+
+        .brand-header .logo {
+            background: rgba(255,255,255,0.2);
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 1rem;
+            backdrop-filter: blur(10px);
+            border: 2px solid rgba(255,255,255,0.3);
+        }
+
+        .brand-header .logo i {
+            font-size: 3rem;
+            color: #f4a261;
+        }
+
+        .brand-header h1 {
+            color: white;
+            font-size: 2.2rem;
+            letter-spacing: 1px;
+        }
+
+        .brand-header p {
+            color: rgba(255,255,255,0.85);
+            font-size: 0.95rem;
+            margin-top: 0.5rem;
+        }
+
+        /* Login Card */
+        .login-card {
+            background: white;
+            border-radius: 32px;
+            padding: 2.2rem 2rem;
+            box-shadow: 0 25px 50px rgba(0,0,0,0.25);
+            animation: fadeInUp 0.5s ease;
+        }
+
+        @keyframes fadeInDown {
+            from {
+                opacity: 0;
+                transform: translateY(-30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Tabs */
+        .login-tabs {
+            display: flex;
+            gap: 1rem;
+            margin-bottom: 2rem;
+            border-bottom: 2px solid #eef2e6;
+            padding-bottom: 0.5rem;
+        }
+
+        .tab-btn {
+            background: none;
+            border: none;
+            font-size: 1.1rem;
+            font-weight: 600;
+            padding: 0.5rem 1rem;
+            cursor: pointer;
+            color: #8a9a7a;
+            transition: 0.2s;
+            border-radius: 30px;
+        }
+
+        .tab-btn.active {
+            color: #2c5f2d;
+            background: #e9f5e9;
+        }
+
+        .tab-btn:hover:not(.active) {
+            color: #f4a261;
+        }
+
+        /* Form Steps */
+        .login-step {
+            transition: all 0.3s ease;
+        }
+
+        .input-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .input-group label {
+            display: block;
+            font-weight: 600;
+            color: #1e3a1e;
+            margin-bottom: 8px;
+            font-size: 0.9rem;
+        }
+
+        .input-group label i {
+            color: #f4a261;
+            margin-right: 8px;
+        }
+
+        .input-group input {
+            width: 100%;
+            padding: 14px 18px;
+            border: 2px solid #e8ede2;
+            border-radius: 50px;
+            font-size: 1rem;
+            outline: none;
+            transition: all 0.2s;
+            background: #fefef8;
+        }
+
+        .input-group input:focus {
+            border-color: #f4a261;
+            box-shadow: 0 0 0 3px rgba(244, 162, 97, 0.15);
+        }
+
+        /* OTP Input Row */
+        .otp-row {
+            display: flex;
+            gap: 12px;
+            align-items: center;
+        }
+
+        .otp-row input {
+            flex: 1;
+        }
+
+        /* Buttons */
+        .btn-primary {
+            background: #2c5f2d;
+            color: white;
+            border: none;
+            padding: 14px 20px;
+            border-radius: 50px;
+            width: 100%;
+            font-weight: 700;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: all 0.2s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            margin-top: 8px;
+        }
+
+        .btn-primary:hover {
+            background: #1e4620;
+            transform: scale(0.98);
+        }
+
+        .btn-secondary {
+            background: #f4a261;
+        }
+
+        .btn-secondary:hover {
+            background: #e07c2c;
+        }
+
+        /* Resend OTP */
+        .resend-otp {
+            text-align: center;
+            margin-top: 1.2rem;
+            font-size: 0.85rem;
+        }
+
+        .resend-otp span {
+            color: #f4a261;
+            cursor: pointer;
+            font-weight: 600;
+            transition: 0.2s;
+        }
+
+        .resend-otp span:hover {
+            color: #e07c2c;
+            text-decoration: underline;
+        }
+
+        /* Terms & Footer */
+        .terms-text {
+            text-align: center;
+            margin-top: 1.8rem;
+            font-size: 0.75rem;
+            color: #8a9a7a;
+            border-top: 1px solid #eef2e6;
+            padding-top: 1.5rem;
+        }
+
+        .terms-text a {
+            color: #f4a261;
+            text-decoration: none;
+        }
+
+        .terms-text a:hover {
+            text-decoration: underline;
+        }
+
+        /* Toast Message */
+        .toast-message {
+            position: fixed;
+            bottom: 30px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: #1f3b1c;
+            color: #fef7e0;
+            padding: 12px 28px;
+            border-radius: 50px;
+            font-size: 0.85rem;
+            font-weight: 500;
+            z-index: 2000;
+            backdrop-filter: blur(8px);
+            box-shadow: 0 8px 20px rgba(0,0,0,0.2);
+            white-space: nowrap;
+            letter-spacing: 0.5px;
+        }
+
+        /* Loading Spinner */
+        .loading-spinner {
+            display: inline-block;
+            width: 18px;
+            height: 18px;
+            border: 2px solid rgba(255,255,255,0.3);
+            border-radius: 50%;
+            border-top-color: white;
+            animation: spin 0.6s linear infinite;
+        }
+
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+
+        @media (max-width: 500px) {
+            .login-card {
+                padding: 1.5rem;
+            }
+            .brand-header h1 {
+                font-size: 1.8rem;
+            }
+            .toast-message {
+                white-space: nowrap;
+                font-size: 0.75rem;
+                padding: 10px 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<div class="login-container" id="loginContainer">
+    <!-- Brand Header -->
+    <div class="brand-header">
+        <div class="logo">
+            <i class="fas fa-shopping-basket"></i>
+        </div>
+        <h1>FreshMart</h1>
+        <p>Fresh groceries delivered to your doorstep</p>
+    </div>
+
+    <!-- Login Card -->
+    <div class="login-card" id="loginCard">
+        <div class="login-tabs">
+            <button class="tab-btn active" id="mobileTabBtn"><i class="fas fa-mobile-alt"></i> Mobile Login</button>
+        </div>
+
+        <!-- Phone Login Step -->
+        <div id="stepPhone" class="login-step">
+            <div class="input-group">
+                <label><i class="fas fa-phone-alt"></i> Phone Number</label>
+                <input type="tel" id="phoneNumber" placeholder="Enter 10-digit mobile number" maxlength="10" autocomplete="off">
+            </div>
+            <button class="btn-primary" id="sendOtpBtn">
+                <i class="fas fa-paper-plane"></i> Send OTP
+            </button>
+            <div class="terms-text">
+                <i class="fas fa-shield-alt"></i> We'll send a 4-digit OTP to verify your number
+            </div>
+        </div>
+
+        <!-- OTP Verification Step (Hidden initially) -->
+        <div id="stepOtp" class="login-step" style="display: none;">
+            <div class="input-group">
+                <label><i class="fas fa-key"></i> Enter OTP</label>
+                <div class="otp-row">
+                    <input type="text" id="otpInput" placeholder="4-digit OTP" maxlength="4" autocomplete="off">
+                </div>
+            </div>
+            <button class="btn-primary" id="verifyOtpBtn">
+                <i class="fas fa-sign-in-alt"></i> Verify & Login
+            </button>
+            <div class="resend-otp">
+                <span id="resendOtp"><i class="fas fa-redo-alt"></i> Resend OTP</span>
+            </div>
+            <div class="terms-text">
+                <a href="#" id="backToPhone"><i class="fas fa-arrow-left"></i> Back to phone number</a>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    // ==================== CONSTANTS ====================
+    const GENERATED_OTP = "1234";  // Fixed OTP for demo (auto-filled)
+    let currentPhone = "";
+    let isLoading = false;
+
+    // ==================== DOM Elements ====================
+    const loginCard = document.getElementById('loginCard');
+    const stepPhone = document.getElementById('stepPhone');
+    const stepOtp = document.getElementById('stepOtp');
+    const phoneInput = document.getElementById('phoneNumber');
+    const otpInput = document.getElementById('otpInput');
+    const sendOtpBtn = document.getElementById('sendOtpBtn');
+    const verifyOtpBtn = document.getElementById('verifyOtpBtn');
+    const resendOtpSpan = document.getElementById('resendOtp');
+    const backToPhoneLink = document.getElementById('backToPhone');
+
+    // ==================== Toast Notification ====================
+    function showToast(message, isError = false) {
+        const existingToast = document.querySelector('.toast-message');
+        if (existingToast) existingToast.remove();
+        
+        const toast = document.createElement('div');
+        toast.className = 'toast-message';
+        toast.style.background = isError ? '#c4450c' : '#1f3b1c';
+        toast.innerHTML = `<i class="fas ${isError ? 'fa-exclamation-triangle' : 'fa-check-circle'}" style="margin-right: 8px;"></i> ${message}`;
+        document.body.appendChild(toast);
+        
+        setTimeout(() => {
+            toast.style.opacity = '0';
+            setTimeout(() => toast.remove(), 300);
+        }, 2500);
+    }
+
+    // ==================== Show/Hide Loading on Button ====================
+    function setButtonLoading(button, loading) {
+        if (loading) {
+            button.disabled = true;
+            button.style.opacity = '0.7';
+            const originalText = button.innerHTML;
+            button.setAttribute('data-original-text', originalText);
+            button.innerHTML = `<span class="loading-spinner"></span> Please wait...`;
+        } else {
+            button.disabled = false;
+            button.style.opacity = '1';
+            const originalText = button.getAttribute('data-original-text');
+            if (originalText) {
+                button.innerHTML = originalText;
+            }
+        }
+    }
+
+    // ==================== Auto-fill OTP ====================
+    function autoFillOtp() {
+        if (otpInput) {
+            otpInput.value = GENERATED_OTP;
+            showToast(`📲 OTP auto-filled: ${GENERATED_OTP}`, false);
+        }
+    }
+
+    // ==================== Redirect to index.html ====================
+    function redirectToIndex() {
+        // Store login info in localStorage before redirect
+        localStorage.setItem('isLoggedIn', 'true');
+        localStorage.setItem('userPhone', currentPhone);
+        localStorage.setItem('loginTimestamp', Date.now());
+        
+        // Show success message before redirect
+        showToast(`✅ Login successful! Redirecting to FreshMart...`, false);
+        
+        // Small delay to show success message, then redirect
+        setTimeout(() => {
+            window.location.href = 'index.html';
+        }, 1500);
+    }
+
+    // ==================== Send OTP Handler ====================
+    function onSendOtp() {
+        if (isLoading) return;
+        
+        const phone = phoneInput.value.trim();
+        
+        // Validate phone number
+        if (phone.length === 0) {
+            showToast("❌ Please enter your phone number", true);
+            return;
+        }
+        if (phone.length !== 10 || !/^\d+$/.test(phone)) {
+            showToast("❌ Please enter a valid 10-digit mobile number", true);
+            return;
+        }
+        
+        currentPhone = phone;
+        isLoading = true;
+        setButtonLoading(sendOtpBtn, true);
+        
+        // Simulate network delay
+        setTimeout(() => {
+            // Switch to OTP step
+            stepPhone.style.display = 'none';
+            stepOtp.style.display = 'block';
+            
+            // Auto-fill the OTP field with 1234
+            autoFillOtp();
+            
+            // Show toast that OTP has been sent
+            showToast(`📲 OTP sent to +91 ${phone}`, false);
+            
+            isLoading = false;
+            setButtonLoading(sendOtpBtn, false);
+        }, 800);
+    }
+
+    // ==================== Verify OTP Handler ====================
+    function onVerifyOtp() {
+        if (isLoading) return;
+        
+        const enteredOtp = otpInput.value.trim();
+        
+        if (enteredOtp === "") {
+            showToast("❌ Please enter the OTP", true);
+            return;
+        }
+        
+        if (enteredOtp === GENERATED_OTP) {
+            isLoading = true;
+            setButtonLoading(verifyOtpBtn, true);
+            
+            // Simulate verification delay
+            setTimeout(() => {
+                // Redirect to index.html on successful login
+                redirectToIndex();
+                isLoading = false;
+                setButtonLoading(verifyOtpBtn, false);
+            }, 800);
+        } else {
+            showToast(`❌ Invalid OTP. Use ${GENERATED_OTP} to login`, true);
+            // Shake effect on OTP input
+            otpInput.style.transform = 'shake 0.3s ease';
+            setTimeout(() => {
+                otpInput.style.transform = '';
+            }, 300);
+        }
+    }
+
+    // ==================== Resend OTP Handler ====================
+    function onResendOtp() {
+        if (isLoading) return;
+        
+        isLoading = true;
+        resendOtpSpan.style.opacity = '0.6';
+        resendOtpSpan.style.cursor = 'wait';
+        
+        // Simulate resend delay
+        setTimeout(() => {
+            autoFillOtp();
+            showToast(`🔄 OTP resent to +91 ${currentPhone} (Code: ${GENERATED_OTP})`, false);
+            
+            isLoading = false;
+            resendOtpSpan.style.opacity = '1';
+            resendOtpSpan.style.cursor = 'pointer';
+        }, 600);
+    }
+
+    // ==================== Back to Phone Step ====================
+    function onBackToPhone(e) {
+        e.preventDefault();
+        stepOtp.style.display = 'none';
+        stepPhone.style.display = 'block';
+        phoneInput.value = currentPhone || '';
+        otpInput.value = '';
+        currentPhone = "";
+    }
+
+    // ==================== Check if already logged in ====================
+    function checkExistingSession() {
+        const isLoggedIn = localStorage.getItem('isLoggedIn') === 'true';
+        const savedPhone = localStorage.getItem('userPhone');
+        const loginTimestamp = localStorage.getItem('loginTimestamp');
+        
+        // Optional: Check if session is not too old (e.g., 24 hours)
+        const isSessionValid = loginTimestamp && (Date.now() - parseInt(loginTimestamp) < 24 * 60 * 60 * 1000);
+        
+        if (isLoggedIn && savedPhone && isSessionValid) {
+            // User already logged in with valid session, redirect to index
+            showToast(`🔄 Welcome back! Redirecting to FreshMart...`, false);
+            setTimeout(() => {
+                window.location.href = 'index.html';
+            }, 1000);
+            return true;
+        } else if (isLoggedIn && savedPhone) {
+            // Session expired, clear localStorage
+            localStorage.removeItem('isLoggedIn');
+            localStorage.removeItem('userPhone');
+            localStorage.removeItem('loginTimestamp');
+        }
+        return false;
+    }
+
+    // ==================== Add CSS Shake Animation ====================
+    function addShakeAnimation() {
+        const style = document.createElement('style');
+        style.textContent = `
+            @keyframes shake {
+                0%, 100% { transform: translateX(0); }
+                25% { transform: translateX(-5px); }
+                75% { transform: translateX(5px); }
+            }
+        `;
+        document.head.appendChild(style);
+    }
+
+    // ==================== Attach Event Listeners ====================
+    function bindEvents() {
+        if (sendOtpBtn) sendOtpBtn.addEventListener('click', onSendOtp);
+        if (verifyOtpBtn) verifyOtpBtn.addEventListener('click', onVerifyOtp);
+        if (resendOtpSpan) resendOtpSpan.addEventListener('click', onResendOtp);
+        if (backToPhoneLink) backToPhoneLink.addEventListener('click', onBackToPhone);
+        
+        // Allow Enter key press on inputs
+        if (phoneInput) {
+            phoneInput.addEventListener('keypress', (e) => {
+                if (e.key === 'Enter') onSendOtp();
+            });
+        }
+        if (otpInput) {
+            otpInput.addEventListener('keypress', (e) => {
+                if (e.key === 'Enter') onVerifyOtp();
+            });
+        }
+        
+        // Optional: Mobile tab (just for design)
+        const mobileTab = document.getElementById('mobileTabBtn');
+        if (mobileTab) mobileTab.style.cursor = 'default';
+    }
+
+    // ==================== Initialize Page ====================
+    function init() {
+        addShakeAnimation();
+        bindEvents();
+        
+        // Check if already logged in
+        const alreadyLoggedIn = checkExistingSession();
+        
+        if (!alreadyLoggedIn) {
+            // Ensure login form is visible
+            loginCard.style.display = 'block';
+            stepPhone.style.display = 'block';
+            stepOtp.style.display = 'none';
+            phoneInput.value = '';
+            otpInput.value = '';
+            currentPhone = "";
+            
+            // Clear any stale localStorage
+            localStorage.removeItem('isLoggedIn');
+            localStorage.removeItem('userPhone');
+            localStorage.removeItem('loginTimestamp');
+        }
+        
+        console.log("FreshMart Login Page Ready | Demo OTP: 1234");
+        console.log("After successful login, you will be redirected to index.html");
+    }
+    
+    // Start everything when DOM is ready
+    document.addEventListener('DOMContentLoaded', init);
+</script>
+</body>
+</html>

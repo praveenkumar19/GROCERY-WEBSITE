@@ -1,0 +1,738 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>FreshMart | Order Receipt</title>
+    <link rel="icon" href="freshmart.png" type="image/png">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Inter', 'Segoe UI', Roboto, 'Helvetica Neue', sans-serif;
+        }
+
+        body {
+            background: #f5f7fb;
+            padding: 0;
+            margin: 0;
+        }
+
+        /* ========== NAVBAR STYLES ========== */
+        .top-nav {
+            background: #2c5f2d;
+            padding: 0.8rem 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: sticky;
+            top: 0;
+            left: 0;
+            width: 100%;
+            z-index: 1000;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+        }
+
+        .nav-left .logo {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            color: white;
+            font-size: 1.6rem;
+            font-weight: 700;
+            letter-spacing: 1px;
+        }
+
+        .nav-left .logo img {
+            border-radius: 50%;
+            object-fit: cover;
+            background: white;
+            padding: 4px;
+            width: 50px;
+            height: 50px;
+        }
+
+        .nav-right a {
+            color: white;
+            text-decoration: none;
+            background: #f4a261;
+            padding: 8px 24px;
+            border-radius: 40px;
+            font-weight: 600;
+            transition: all 0.2s;
+            font-size: 0.95rem;
+            display: inline-block;
+        }
+
+        .nav-right a:hover {
+            background: #e76f1f;
+            transform: scale(0.96);
+        }
+
+        /* Page Header */
+        .page-header {
+            text-align: center;
+            margin-top: 20px;
+            margin-bottom: 1.5rem;
+            padding: 1rem;
+        }
+
+        .page-header h1 {
+            font-size: 2rem;
+            color: #1e3a1e;
+        }
+
+        .page-header h1 span {
+            color: #f4a261;
+        }
+
+        .header-underline {
+            width: 80px;
+            height: 3px;
+            background: #f4a261;
+            margin: 12px auto 0;
+            border-radius: 4px;
+        }
+
+        /* Main Container */
+        .receipt-container {
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 0 24px 60px;
+        }
+
+        /* Receipt Card */
+        .receipt-card {
+            background: #ffffff;
+            border-radius: 28px;
+            box-shadow: 0 12px 24px rgba(0, 0, 0, 0.05);
+            border: 1px solid rgba(210, 225, 190, 0.5);
+            overflow: hidden;
+        }
+
+        /* Receipt Header */
+        .receipt-header {
+            background: linear-gradient(135deg, #2c5f2d, #1e4620);
+            padding: 30px 24px;
+            text-align: center;
+            color: white;
+        }
+
+        .success-icon {
+            width: 70px;
+            height: 70px;
+            background: #16a34a;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 15px;
+        }
+
+        .success-icon i {
+            font-size: 2.5rem;
+            color: white;
+        }
+
+        .receipt-header h2 {
+            font-size: 1.5rem;
+            margin-bottom: 8px;
+        }
+
+        .receipt-header p {
+            font-size: 0.85rem;
+            opacity: 0.9;
+        }
+
+        .order-id-large {
+            background: rgba(255,255,255,0.2);
+            display: inline-block;
+            padding: 8px 20px;
+            border-radius: 40px;
+            margin-top: 15px;
+            font-size: 0.9rem;
+            font-weight: 600;
+        }
+
+        /* Receipt Body */
+        .receipt-body {
+            padding: 24px;
+        }
+
+        /* Status Badge */
+        .status-section {
+            text-align: center;
+            margin-bottom: 24px;
+            padding-bottom: 20px;
+            border-bottom: 1px dashed #e9edf2;
+        }
+
+        .status-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: #e9f5e9;
+            padding: 8px 20px;
+            border-radius: 40px;
+            color: #2c5f2d;
+            font-weight: 600;
+            font-size: 0.9rem;
+        }
+
+        .status-badge i {
+            font-size: 1rem;
+        }
+
+        /* Info Grid */
+        .info-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 20px;
+            margin-bottom: 24px;
+            padding-bottom: 20px;
+            border-bottom: 1px dashed #e9edf2;
+        }
+
+        .info-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 12px;
+        }
+
+        .info-icon {
+            width: 36px;
+            height: 36px;
+            background: #e9f5e9;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #2c5f2d;
+        }
+
+        .info-content h4 {
+            font-size: 0.7rem;
+            text-transform: uppercase;
+            color: #8a9a7a;
+            margin-bottom: 4px;
+        }
+
+        .info-content p {
+            font-weight: 600;
+            color: #1e2f1c;
+            font-size: 0.85rem;
+        }
+
+        /* Items Table */
+        .items-section {
+            margin-bottom: 24px;
+        }
+
+        .section-title {
+            font-weight: 700;
+            color: #1e3a1e;
+            margin-bottom: 15px;
+            font-size: 1rem;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .items-table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        .items-table th {
+            text-align: left;
+            padding: 10px 0;
+            border-bottom: 2px solid #eef2f8;
+            color: #6c7e97;
+            font-size: 0.75rem;
+            font-weight: 600;
+        }
+
+        .items-table td {
+            padding: 12px 0;
+            border-bottom: 1px solid #eef2f8;
+            font-size: 0.85rem;
+        }
+
+        .items-table tr:last-child td {
+            border-bottom: none;
+        }
+
+        .item-name-cell {
+            font-weight: 500;
+            color: #1e2f1c;
+        }
+
+        .item-price-cell {
+            font-weight: 600;
+            color: #c4450c;
+            text-align: right;
+        }
+
+        .item-qty-cell {
+            text-align: center;
+            color: #6c7e97;
+        }
+
+        /* Summary */
+        .summary-section {
+            background: #f8fafd;
+            border-radius: 20px;
+            padding: 20px;
+            margin-bottom: 24px;
+        }
+
+        .summary-row {
+            display: flex;
+            justify-content: space-between;
+            padding: 8px 0;
+            font-size: 0.85rem;
+        }
+
+        .summary-row.total {
+            border-top: 2px solid #e2e8f0;
+            margin-top: 8px;
+            padding-top: 12px;
+            font-weight: 800;
+            font-size: 1rem;
+            color: #c4450c;
+        }
+
+        /* Action Buttons */
+        .action-buttons {
+            display: flex;
+            gap: 15px;
+            justify-content: center;
+            margin-top: 20px;
+        }
+
+        .btn-primary {
+            background: #2c5f2d;
+            color: white;
+            border: none;
+            padding: 12px 24px;
+            border-radius: 40px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            text-decoration: none;
+        }
+
+        .btn-primary:hover {
+            background: #1e4620;
+            transform: scale(0.97);
+        }
+
+        .btn-secondary {
+            background: #f4a261;
+            color: white;
+            border: none;
+            padding: 12px 24px;
+            border-radius: 40px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            text-decoration: none;
+        }
+
+        .btn-secondary:hover {
+            background: #e07c2c;
+            transform: scale(0.97);
+        }
+
+        /* Footer Note */
+        .receipt-footer {
+            text-align: center;
+            padding: 20px 24px;
+            background: #f8fafd;
+            border-top: 1px solid #eef2f8;
+            font-size: 0.7rem;
+            color: #8a9a7a;
+        }
+
+        /* Toast */
+        .toast-notification {
+            position: fixed;
+            bottom: 30px;
+            left: 50%;
+            transform: translateX(-50%) translateY(100px);
+            background: #1f3b1c;
+            color: white;
+            padding: 14px 28px;
+            border-radius: 60px;
+            font-weight: 500;
+            z-index: 1100;
+            transition: transform 0.3s;
+            box-shadow: 0 12px 25px rgba(0, 0, 0, 0.2);
+        }
+
+        .toast-notification.show {
+            transform: translateX(-50%) translateY(0);
+        }
+
+        @media (max-width: 640px) {
+            .info-grid {
+                grid-template-columns: 1fr;
+            }
+            .action-buttons {
+                flex-direction: column;
+            }
+            .nav-left .logo {
+                font-size: 1.2rem;
+            }
+            .nav-left .logo img {
+                width: 40px;
+                height: 40px;
+            }
+            .items-table th, .items-table td {
+                font-size: 0.7rem;
+            }
+        }
+
+        /* Print Styles */
+        @media print {
+            .top-nav, .action-buttons, #topBtn {
+                display: none;
+            }
+            .receipt-card {
+                box-shadow: none;
+                border: 1px solid #ddd;
+            }
+            body {
+                background: white;
+                padding: 0;
+            }
+            .receipt-container {
+                padding: 0;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<!-- Navigation Bar -->
+<nav class="top-nav">
+    <div class="nav-left">
+        <div class="logo">
+            <img src="freshmart.png" width="60" alt="FreshMart" onerror="this.src='https://placehold.co/60x60/2c5f2d/white?text=FM'">
+            FreshMart
+        </div>
+    </div>
+    <div class="nav-right">
+        <a href="index.html"><i class="fas fa-arrow-left"></i> Continue Shopping</a>
+    </div>
+</nav>
+
+<!-- Page Header -->
+<div class="page-header">
+    <h1>Order <span>Receipt</span></h1>
+    <div class="header-underline"></div>
+</div>
+
+<div class="receipt-container">
+    <div class="receipt-card">
+        <!-- Receipt Header -->
+        <div class="receipt-header">
+            <div class="success-icon">
+                <i class="fas fa-check-circle"></i>
+            </div>
+            <h2>Payment Successful!</h2>
+            <p>Thank you for shopping with FreshMart</p>
+            <div class="order-id-large" id="displayOrderId">Order #PK123456</div>
+        </div>
+
+        <!-- Receipt Body -->
+        <div class="receipt-body">
+            <!-- Status Section -->
+            <div class="status-section">
+                <div class="status-badge" id="orderStatusBadge">
+                    <i class="fas fa-spinner fa-pulse"></i> Processing
+                </div>
+            </div>
+
+            <!-- Order Information -->
+            <div class="info-grid">
+                <div class="info-item">
+                    <div class="info-icon"><i class="fas fa-calendar-alt"></i></div>
+                    <div class="info-content">
+                        <h4>Order Date</h4>
+                        <p id="orderDate">--</p>
+                    </div>
+                </div>
+                <div class="info-item">
+                    <div class="info-icon"><i class="fas fa-credit-card"></i></div>
+                    <div class="info-content">
+                        <h4>Payment Method</h4>
+                        <p id="paymentMethod">--</p>
+                    </div>
+                </div>
+                <div class="info-item">
+                    <div class="info-icon"><i class="fas fa-truck"></i></div>
+                    <div class="info-content">
+                        <h4>Delivery Status</h4>
+                        <p id="deliveryStatus">Processing</p>
+                    </div>
+                </div>
+                <div class="info-item">
+                    <div class="info-icon"><i class="fas fa-receipt"></i></div>
+                    <div class="info-content">
+                        <h4>Transaction ID</h4>
+                        <p id="transactionId">--</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Delivery Address -->
+            <div class="items-section">
+                <div class="section-title">
+                    <i class="fas fa-location-dot"></i> Delivery Address
+                </div>
+                <div style="background: #f8fafd; border-radius: 16px; padding: 15px;">
+                    <p id="deliveryAddress" style="line-height: 1.5; font-size: 0.85rem; color: #1e2f1c;">--</p>
+                </div>
+            </div>
+
+            <!-- Order Items -->
+            <div class="items-section">
+                <div class="section-title">
+                    <i class="fas fa-shopping-bag"></i> Order Items
+                </div>
+                <table class="items-table" id="itemsTable">
+                    <thead>
+                        <tr><th>Item</th><th style="text-align:center">Qty</th><th style="text-align:right">Price</th></tr>
+                    </thead>
+                    <tbody id="itemsListBody">
+                        <tr><td colspan="3" style="text-align:center">Loading...</td></tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <!-- Price Summary -->
+            <div class="summary-section">
+                <div class="summary-row">
+                    <span>Items Subtotal</span>
+                    <span id="summarySubtotal">₹0</span>
+                </div>
+                <div class="summary-row">
+                    <span>Delivery Fee</span>
+                    <span id="summaryDelivery">₹0</span>
+                </div>
+                <div class="summary-row total">
+                    <span>Total Paid</span>
+                    <span id="summaryTotal">₹0</span>
+                </div>
+            </div>
+
+            <!-- Action Buttons -->
+            <div class="action-buttons">
+                <button class="btn-primary" onclick="window.print()">
+                    <i class="fas fa-print"></i> Print Receipt
+                </button>
+                <a href="index.html" class="btn-primary">
+                    <i class="fas fa-shopping-cart"></i> Shop More
+                </a>
+            </div>
+        </div>
+
+        <!-- Receipt Footer -->
+        <div class="receipt-footer">
+            <p><i class="fas fa-envelope"></i> A copy of this receipt has been sent to your registered email</p>
+            <p style="margin-top: 8px;">For any queries, contact us at support@freshmart.com or call +91 98765 43210</p>
+            <p style="margin-top: 8px;">© 2026 FreshMart - Fresh groceries delivered to your doorstep</p>
+        </div>
+    </div>
+</div>
+
+<button id="topBtn" onclick="scrollToTop()">↑</button>
+<div id="toast-msg" class="toast-notification"></div>
+
+<script>
+    // Generate random transaction ID
+    function generateTransactionId() {
+        return 'TXN' + Date.now() + Math.floor(Math.random() * 10000);
+    }
+
+    function showToast(message, isError = false) {
+        const toast = document.getElementById("toast-msg");
+        toast.innerText = message;
+        toast.style.background = isError ? "#c4450c" : "#16a34a";
+        toast.classList.add("show");
+        setTimeout(() => toast.classList.remove("show"), 2500);
+    }
+
+    function scrollToTop() {
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function getStatusText(status) {
+        switch(status?.toLowerCase()) {
+            case 'delivered': return 'Delivered ✓';
+            case 'shipped': return 'Shipped 🚚';
+            case 'processing': return 'Processing ⚙️';
+            default: return 'Pending ⏳';
+        }
+    }
+
+    function getStatusIcon(status) {
+        switch(status?.toLowerCase()) {
+            case 'delivered': return '<i class="fas fa-check-circle"></i>';
+            case 'shipped': return '<i class="fas fa-truck"></i>';
+            case 'processing': return '<i class="fas fa-spinner fa-pulse"></i>';
+            default: return '<i class="fas fa-clock"></i>';
+        }
+    }
+
+    // Display receipt data
+    function displayReceipt(order) {
+        if (!order) {
+            showToast("No receipt data found", true);
+            return;
+        }
+        
+        // Update order ID
+        document.getElementById("displayOrderId").innerHTML = `<i class="fas fa-receipt"></i> ${order.orderId}`;
+        
+        // Update status badge
+        const statusText = getStatusText(order.status);
+        const statusIcon = getStatusIcon(order.status);
+        document.getElementById("orderStatusBadge").innerHTML = `${statusIcon} ${statusText}`;
+        
+        // Update order date
+        document.getElementById("orderDate").innerText = order.orderDate || new Date().toLocaleDateString();
+        
+        // Update payment method
+        let paymentHtml = order.paymentMethod === "COD" ? '<i class="fas fa-money-bill-wave"></i> Cash on Delivery' : `<i class="fas fa-credit-card"></i> ${order.paymentMethod}`;
+        document.getElementById("paymentMethod").innerHTML = paymentHtml;
+        
+        // Update delivery status
+        document.getElementById("deliveryStatus").innerHTML = statusText;
+        
+        // Update transaction ID
+        document.getElementById("transactionId").innerText = generateTransactionId();
+        
+        // Update delivery address
+        let addressHtml = `${order.customerName || ''}<br>${order.customerAddress || ''}<br><i class="fas fa-phone-alt"></i> ${order.customerPhone || ''}`;
+        document.getElementById("deliveryAddress").innerHTML = addressHtml;
+        
+        // Update items list
+        const itemsBody = document.getElementById("itemsListBody");
+        if (order.items && order.items.length > 0) {
+            itemsBody.innerHTML = order.items.map(item => `
+                <tr>
+                    <td class="item-name-cell">${escapeHtml(item.name)}</td>
+                    <td class="item-qty-cell">${item.quantity || 1}</td>
+                    <td class="item-price-cell">₹${(item.price * (item.quantity || 1)).toFixed(2)}</td>
+                </tr>
+            `).join('');
+        } else {
+            itemsBody.innerHTML = '<tr><td colspan="3" style="text-align:center">No items found</td></tr>';
+        }
+        
+        // Update summary
+        document.getElementById("summarySubtotal").innerText = `₹${order.itemsPrice || 0}`;
+        document.getElementById("summaryDelivery").innerText = `₹${order.deliveryCharge || 0}`;
+        document.getElementById("summaryTotal").innerText = `₹${order.total || 0}`;
+    }
+
+    function escapeHtml(str) {
+        if (!str) return "";
+        return str.replace(/[&<>]/g, function(m) {
+            if (m === '&') return '&amp;';
+            if (m === '<') return '&lt;';
+            if (m === '>') return '&gt;';
+            return m;
+        });
+    }
+
+    // Load receipt data from localStorage
+    function loadReceiptData() {
+        // First try to get currentReceipt (newly created order)
+        let receiptData = localStorage.getItem("currentReceipt");
+        
+        if (receiptData) {
+            try {
+                const order = JSON.parse(receiptData);
+                if (order && order.orderId) {
+                    displayReceipt(order);
+                    return;
+                }
+            } catch(e) {}
+        }
+        
+        // Try to get receiptData
+        receiptData = localStorage.getItem("receiptData");
+        if (receiptData) {
+            try {
+                const order = JSON.parse(receiptData);
+                if (order && order.orderId) {
+                    displayReceipt(order);
+                    return;
+                }
+            } catch(e) {}
+        }
+        
+        // Try to get the most recent order from orders list
+        const orders = JSON.parse(localStorage.getItem("orders") || "[]");
+        if (orders.length > 0) {
+            const latestOrder = orders[orders.length - 1];
+            displayReceipt(latestOrder);
+            return;
+        }
+        
+        // If no data found, show sample receipt for demo
+        showSampleReceipt();
+    }
+    
+    // Show sample receipt for demo when no order exists
+    function showSampleReceipt() {
+        const sampleOrder = {
+            orderId: "PK" + Date.now(),
+            customerName: "Rahul Sharma",
+            customerPhone: "9876543210",
+            customerAddress: "House No. 42, Green Park Colony, New Delhi - 110016",
+            items: [
+                { name: "Organic Basmati Rice", quantity: 2, price: 185 },
+                { name: "Whole Wheat Atta", quantity: 1, price: 210 },
+                { name: "Premium Almonds", quantity: 1, price: 245 }
+            ],
+            itemsPrice: 825,
+            deliveryCharge: 34,
+            total: 859,
+            paymentMethod: "UPI",
+            orderDate: new Date().toLocaleDateString(),
+            status: "processing"
+        };
+        displayReceipt(sampleOrder);
+    }
+
+    // Initialize
+    function init() {
+        loadReceiptData();
+        
+        // Check for orderId in URL parameter
+        const urlParams = new URLSearchParams(window.location.search);
+        const orderIdParam = urlParams.get('orderId');
+        if (orderIdParam) {
+            const orders = JSON.parse(localStorage.getItem("orders") || "[]");
+            const foundOrder = orders.find(o => o.orderId === orderIdParam);
+            if (foundOrder) {
+                displayReceipt(foundOrder);
+            }
+        }
+    }
+    
+    init();
+</script>
+</body>
+</html>

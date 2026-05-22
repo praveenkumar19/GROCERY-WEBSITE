@@ -1,0 +1,1625 @@
+<!DOCTYPE HTML>
+<html>
+<head>
+    <title>FreshMart - Online Grocery Shopping</title>
+    <link rel="icon" href ="freshmart.png" type="image/png">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+</head>
+ <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Roboto, 'Helvetica Neue', sans-serif;
+        }
+
+        body {
+            background: #f5f7fb;
+            padding: 0;
+            margin: 0;
+        }
+
+        /* ========== NAVBAR STYLES ========== */
+        .top-nav {
+            background: #2c5f2d;
+            padding: 0.8rem 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            z-index: 1000;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+        }
+
+        .nav-left .logo {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            color: white;
+            font-size: 1.6rem;
+            font-weight: 700;
+            letter-spacing: 1px;
+        }
+
+        .nav-left .logo img {
+            border-radius: 50%;
+            object-fit: cover;
+            background: white;
+            padding: 4px;
+        }
+
+        .nav-right a {
+            color: rgb(255, 255, 255);
+            text-decoration: none;
+            background: #eda113;
+            padding: 8px 24px;
+            border-radius: 40px;
+            font-weight: 600;
+            transition: all 0.2s;
+            font-size: 0.95rem;
+        }
+
+        .nav-right a:hover {
+            color:black;
+            background: #e76f1f;
+            transform: scale(0.96);
+        }
+
+        /* Page Header */
+        .page-header {
+            text-align: center;
+            margin-top: 100px;
+            margin-bottom: 1.5rem;
+            padding: 1rem;
+        }
+
+        .page-header h1 {
+            font-size: 2.5rem;
+            color: #1e3a1e;
+        }
+
+        .page-header h1 span {
+            color: #f4a261;
+            display: inline-block;
+        }
+
+        .page-header p {
+            color: #5a6e4a;
+            font-size: 1.1rem;
+            margin-top: 0.5rem;
+        }
+
+        .header-underline {
+            width: 80px;
+            height: 3px;
+            background: #f4a261;
+            margin: 12px auto 0;
+            border-radius: 4px;
+        }
+
+        /* Shop Section */
+        .shop-section {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 1rem;
+        }
+
+        .shop-header {
+            text-align: center;
+            margin-bottom: 2rem;
+        }
+
+        .shop-header h1 {
+            font-size: 2rem;
+            color: #2c5f2d;
+            display: inline-flex;
+            align-items: center;
+            gap: 12px;
+            background: #e9f5e9;
+            padding: 0.5rem 2rem;
+            border-radius: 60px;
+        }
+
+        .shop-header h1 i {
+            color: #f4a261;
+        }
+
+        .shop-header p {
+            color: #4b6b3b;
+            margin-top: 0.5rem;
+        }
+
+        /* Product Grid */
+        .shop-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(270px, 1fr));
+            gap: 1.8rem;
+            margin-top: 1rem;
+        }
+
+        .product-card {
+            background: #ffffff;
+            border-radius: 28px;
+            overflow: hidden;
+            box-shadow: 0 12px 24px rgba(0, 0, 0, 0.05);
+            transition: all 0.25s ease-in-out;
+            position: relative;
+            border: 1px solid rgba(210, 225, 190, 0.5);
+        }
+
+        .product-card:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 20px 30px -12px rgba(60, 80, 20, 0.2);
+            border-color: #cbdba7;
+        }
+
+        .product-badge {
+            position: absolute;
+            top: 12px;
+            left: 12px;
+            background: #2a6b2f;
+            color: white;
+            font-size: 0.7rem;
+            font-weight: bold;
+            padding: 5px 12px;
+            border-radius: 30px;
+            z-index: 2;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+
+        .product-image {
+            width: 100%;
+            aspect-ratio: 1 / 1;
+            background: #fef9e8;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 1.2rem;
+        }
+
+        .product-image img {
+            max-width: 80%;
+            max-height: 80%;
+            object-fit: contain;
+            transition: transform 0.2s ease;
+            border-radius: 12px;
+        }
+
+        .product-card:hover .product-image img {
+            transform: scale(1.02);
+        }
+
+        .product-info {
+            padding: 1rem 1.2rem 1.4rem;
+            text-align: left;
+        }
+
+        .product-info h3 {
+            font-size: 1.2rem;
+            font-weight: 700;
+            color: #1e2f1c;
+            margin-bottom: 0.3rem;
+        }
+
+        .product-desc {
+            font-size: 0.85rem;
+            color: #5e6e5a;
+            margin-bottom: 0.8rem;
+            line-height: 1.3;
+        }
+
+        .product-price {
+            margin: 0.8rem 0 1rem;
+        }
+
+        .current-price {
+            font-size: 1.5rem;
+            font-weight: 800;
+            color: #c4450c;
+        }
+
+        .add-to-cart {
+            width: 100%;
+            background: #2c5f2d;
+            border: none;
+            padding: 0.7rem 0;
+            border-radius: 40px;
+            font-weight: 600;
+            font-size: 0.9rem;
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .add-to-cart:hover {
+            background: #1e4620;
+            transform: scale(0.97);
+        }
+
+        /* Top Button */
+        #topBtn {
+            position: fixed;
+            bottom: 30px;
+            right: 25px;
+            background-color: #2c5f2d;
+            color: white;
+            border: none;
+            width: 48px;
+            height: 48px;
+            border-radius: 60px;
+            font-size: 26px;
+            cursor: pointer;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+            z-index: 999;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: 0.2s;
+        }
+
+        #topBtn:hover {
+            background-color: #f4a261;
+            transform: translateY(-3px);
+        }
+
+        /* Toast Message */
+        .toast-msg {
+            position: fixed;
+            bottom: 90px;
+            right: 30px;
+            background: #1f3b1c;
+            color: #fef7e0;
+            padding: 12px 24px;
+            border-radius: 50px;
+            font-size: 0.85rem;
+            font-weight: 500;
+            z-index: 1000;
+            backdrop-filter: blur(6px);
+            box-shadow: 0 8px 20px rgba(0,0,0,0.2);
+            pointer-events: none;
+        }
+
+        /* ========== FOOTER STYLES ========== */
+        .site-footer {
+            background: #1e2f1c;
+            color: #e2e8d5;
+            margin-top: 3rem;
+            padding-top: 2rem;
+        }
+
+        .footer-container {
+            max-width: 1300px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            padding: 0 2rem 2rem;
+        }
+
+        .footer-col h3 {
+            color: #f4a261;
+            font-size: 1.3rem;
+            margin-bottom: 1rem;
+            border-left: 4px solid #f4a261;
+            padding-left: 12px;
+        }
+
+        .footer-col h4 {
+            color: #f4a261;
+            margin-top: 1rem;
+            font-size: 1rem;
+        }
+
+        .footer-col p ul {
+            list-style: none;
+            line-height: 1.5;
+            font-size: 0.85rem;
+        }
+
+        .footer-col p ul li {
+            margin-bottom: 6px;
+        }
+
+        .footer-link {
+            display: inline-block;
+            color: #f4a261;
+            text-decoration: none;
+            margin-top: 8px;
+            font-weight: 500;
+        }
+
+        .footer-link:hover {
+            text-decoration: underline;
+        }
+
+        .footer-col ul {
+            list-style: none;
+        }
+
+        .footer-col ul li {
+            margin-bottom: 10px;
+        }
+
+        .footer-col ul li a {
+            color: #cbdba7;
+            text-decoration: none;
+            font-size: 0.85rem;
+            transition: 0.2s;
+        }
+
+        .footer-col ul li a:hover {
+            color: #f4a261;
+            padding-left: 5px;
+        }
+
+        .social-icons {
+            display: flex;
+            gap: 16px;
+            margin-top: 10px;
+        }
+
+        .social-icons a {
+            background: #3a5c36;
+            width: 36px;
+            height: 36px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+            color: white;
+            transition: 0.2s;
+            text-decoration: none;
+        }
+
+        .social-icons a:hover {
+            background: #f4a261;
+            transform: translateY(-3px);
+        }
+
+        .watch-live, .appointment {
+            display: inline-block;
+            background: #f4a261;
+            color: #1e2f1c;
+            padding: 8px 20px;
+            border-radius: 40px;
+            text-decoration: none;
+            font-weight: bold;
+            margin: 8px 5px 0 0;
+            font-size: 0.85rem;
+            transition: 0.2s;
+        }
+
+        .watch-live:hover, .appointment:hover {
+            background: #e07c2c;
+            transform: scale(0.96);
+        }
+
+        .store-buttons a img {
+            height: 50px;
+            margin: 5px 0;
+        }
+
+        .footer-bottom {
+            text-align: center;
+            padding: 1.2rem;
+            border-top: 1px solid #3a5c36;
+            font-size: 0.8rem;
+            color: #b3c7a4;
+        }
+
+        @media (max-width: 768px) {
+            .top-nav {
+                padding: 0.5rem 4%;
+            }
+            .nav-left .logo {
+                font-size: 1.2rem;
+            }
+            .page-header h1 {
+                font-size: 1.8rem;
+            }
+            .shop-container {
+                gap: 1rem;
+            }
+            .footer-container {
+                grid-template-columns: 1fr;
+                text-align: center;
+            }
+            .footer-col h3 {
+                border-left: none;
+                text-align: center;
+            }
+            .social-icons {
+                justify-content: center;
+            }
+        }
+    </style>
+<body>
+    <!-- NAVBAR -->
+<nav class="top-nav">
+    <div class="nav-left">
+        <div class="logo">
+            <img src="freshmart.png" width="60">
+            FreshMart
+        </div>
+    </div>
+    <div class="nav-right">
+        <a href="login.html" id="loginLink">Login</a>
+    </div>
+</nav>
+
+    <br><br><br>
+
+    <div class="page-header">
+        <h1>FreshMart <span>Online Grocery Shopping</span></h1>
+        <p>Trusted Products • Genuine Items • Fast Delivery</p>
+        <div class="header-underline"></div>
+    </div>
+
+    <section class="shop-section">
+    <div class="shop-header">
+        <h1>
+            <i class="fas fa-apple-alt"></i> 
+            DailyMart Grocery
+            <i class="fas fa-carrot"></i>
+        </h1>
+        <p>🍞 Fresh staples • Organic produce • Daily essentials</p>
+    </div>
+    <div class="shop-container">
+        
+        <!-- Grocery Item 1 - Basmati Rice -->
+        <div class="product-card">
+            <div class="product-badge">Premium</div>
+            <div class="product-image">
+                <img src="Organic.jpg" alt="Basmati Rice">
+            </div>
+            <div class="product-info">
+                <h3>Organic Basmati Rice</h3>
+                <p class="product-desc">Aged aromatic basmati rice, 1kg pack, fluffy grains</p>
+                <div class="product-price">
+                    <span class="current-price">₹185</span>
+                </div>
+                <button class="add-to-cart">
+                    <i class="fas fa-shopping-cart"></i> Add to Cart
+                </button>
+            </div>
+        </div>
+
+        <!-- Grocery Item 2 - Whole Wheat Atta -->
+        <div class="product-card">
+            <div class="product-badge">Best Seller</div>
+            <div class="product-image">
+                <img src="Aashirvaad Whole Wheat Atta 11lb.jpg" alt="Whole Wheat Atta">
+            </div>
+            <div class="product-info">
+                <h3>Whole Wheat Atta</h3>
+                <p class="product-desc">Stoneground chakki atta, high fibre, 5kg family pack</p>
+                <div class="product-price">
+                    <span class="current-price">₹210</span>
+                </div>
+                <button class="add-to-cart">
+                    <i class="fas fa-shopping-cart"></i> Add to Cart
+                </button>
+            </div>
+        </div>
+
+        <!-- Grocery Item 3 - Fresh Eggs -->
+        <div class="product-card">
+            <div class="product-badge">Fresh</div>
+            <div class="product-image">
+                <img src="Farm Fresh Eggs.jpg" alt="Farm Fresh Eggs">
+            </div>
+            <div class="product-info">
+                <h3>Farm Fresh Eggs</h3>
+                <p class="product-desc">Free range, protein rich, pack of 12, farm direct</p>
+                <div class="product-price">
+                    <span class="current-price">₹96</span>
+                </div>
+                <button class="add-to-cart">
+                    <i class="fas fa-shopping-cart"></i> Add to Cart
+                </button>
+            </div>
+        </div>
+
+        <!-- Grocery Item 4 - Greek Yogurt -->
+        <div class="product-card">
+            <div class="product-image">
+                <img src="Greek Yogurt.jpg" alt="Greek Yogurt">
+            </div>
+            <div class="product-info">
+                <h3>Greek Yogurt</h3>
+                <p class="product-desc">Probiotic rich, creamy texture, 400gm tub, no added sugar</p>
+                <div class="product-price">
+                    <span class="current-price">₹89</span>
+                </div>
+                <button class="add-to-cart">
+                    <i class="fas fa-shopping-cart"></i> Add to Cart
+                </button>
+            </div>
+        </div>
+
+        <!-- Grocery Item 5 - Almonds -->
+        <div class="product-card">
+            <div class="product-badge">Nutri+</div>
+            <div class="product-image">
+                <img src="Premium Almonds.jpg" alt="Almonds">
+            </div>
+            <div class="product-info">
+                <h3>Premium Almonds</h3>
+                <p class="product-desc">Californian almonds, 250g pouch, heart healthy snack</p>
+                <div class="product-price">
+                    <span class="current-price">₹245</span>
+                </div>
+                <button class="add-to-cart">
+                    <i class="fas fa-shopping-cart"></i> Add to Cart
+                </button>
+            </div>
+        </div>
+
+        <!-- Grocery Item 6 - Bananas -->
+        <div class="product-card">
+            <div class="product-badge">Harvest</div>
+            <div class="product-image">
+                <img src="Ripe Bananas.jpg" alt="Bananas">
+            </div>
+            <div class="product-info">
+                <h3>Ripe Bananas</h3>
+                <p class="product-desc">Organic, naturally sweet, 6 pieces, energy booster</p>
+                <div class="product-price">
+                    <span class="current-price">₹45</span>
+                </div>
+                <button class="add-to-cart">
+                    <i class="fas fa-shopping-cart"></i> Add to Cart
+                </button>
+            </div>
+        </div>
+
+        <!-- Grocery Item 7 - Tomato Ketchup -->
+        <div class="product-card">
+            <div class="product-image">
+                <img src="Tomato Ketchup.jpg" alt="Tomato Ketchup">
+            </div>
+            <div class="product-info">
+                <h3>Tomato Ketchup</h3>
+                <p class="product-desc">No artificial preservatives, 500g bottle, perfect dip</p>
+                <div class="product-price">
+                    <span class="current-price">₹78</span>
+                </div>
+                <button class="add-to-cart">
+                    <i class="fas fa-shopping-cart"></i> Add to Cart
+                </button>
+            </div>
+        </div>
+
+        <!-- Grocery Item 8 - Red Lentil (Masoor Dal) -->
+        <div class="product-card">
+            <div class="product-badge">Protein</div>
+            <div class="product-image">
+                <img src="Red Lentil.jpg" alt="Red Lentil">
+            </div>
+            <div class="product-info">
+                <h3>Red Lentil (Masoor Dal)</h3>
+                <p class="product-desc">Split & washed, high plant protein, 1kg pack</p>
+                <div class="product-price">
+                    <span class="current-price">₹120</span>
+                </div>
+                <button class="add-to-cart">
+                    <i class="fas fa-shopping-cart"></i> Add to Cart
+                </button>
+            </div>
+        </div>
+
+        <!-- Grocery Item 9 - Pure Honey -->
+        <div class="product-card">
+            <div class="product-badge">Organic</div>
+            <div class="product-image">
+                <img src="Raw Forest Honey.jpg" alt="Pure Honey">
+            </div>
+            <div class="product-info">
+                <h3>Raw Forest Honey</h3>
+                <p class="product-desc">Unprocessed, natural sweetener, 250gm squeeze bottle</p>
+                <div class="product-price">
+                    <span class="current-price">₹210</span>
+                </div>
+                <button class="add-to-cart">
+                    <i class="fas fa-shopping-cart"></i> Add to Cart
+                </button>
+            </div>
+        </div>
+
+        <!-- Grocery Item 10 - Peanut Butter -->
+        <div class="product-card">
+            <div class="product-image">
+                <img src="Peanut Butter.jpg" alt="Peanut Butter">
+            </div>
+            <div class="product-info">
+                <h3>Crunchy Peanut Butter</h3>
+                <p class="product-desc">No added sugar, high protein, 340g jar</p>
+                <div class="product-price">
+                    <span class="current-price">₹175</span>
+                </div>
+                <button class="add-to-cart">
+                    <i class="fas fa-shopping-cart"></i> Add to Cart
+                </button>
+            </div>
+        </div>
+
+        <!-- Grocery Item 11 - Brown Rice -->
+        <div class="product-card">
+            <div class="product-badge">Healthy</div>
+            <div class="product-image">
+                <img src="Brown Rice.jpg" alt="Brown Rice">
+            </div>
+            <div class="product-info">
+                <h3>Brown Rice</h3>
+                <p class="product-desc">High fibre, unpolished, 1kg, gluten-free option</p>
+                <div class="product-price">
+                    <span class="current-price">₹140</span>
+                </div>
+                <button class="add-to-cart">
+                    <i class="fas fa-shopping-cart"></i> Add to Cart
+                </button>
+            </div>
+        </div>
+
+        <!-- Grocery Item 12 - Oats Rolled -->
+        <div class="product-card">
+            <div class="product-image">
+                <img src="Rolled Oats.jpg" alt="Rolled Oats">
+            </div>
+            <div class="product-info">
+                <h3>Rolled Oats</h3>
+                <p class="product-desc">Wholegrain, heart healthy, 500g, quick cook</p>
+                <div class="product-price">
+                    <span class="current-price">₹85</span>
+                </div>
+                <button class="add-to-cart">
+                    <i class="fas fa-shopping-cart"></i> Add to Cart
+                </button>
+            </div>
+        </div>
+
+        <!-- Grocery Item 13 - Olive Oil -->
+        <div class="product-card">
+            <div class="product-badge">Premium</div>
+            <div class="product-image">
+                <img src="Extra Virgin Olive Oil.jpg" alt="Olive Oil">
+            </div>
+            <div class="product-info">
+                <h3>Extra Virgin Olive Oil</h3>
+                <p class="product-desc">Cold pressed, rich in antioxidants, 250ml glass bottle</p>
+                <div class="product-price">
+                    <span class="current-price">₹320</span>
+                </div>
+                <button class="add-to-cart">
+                    <i class="fas fa-shopping-cart"></i> Add to Cart
+                </button>
+            </div>
+        </div>
+
+        <!-- Grocery Item 14 - Chickpeas (Kabuli Chana) -->
+        <div class="product-card">
+            <div class="product-image">
+                <img src="Kabuli Chickpeas.jpg" alt="Chickpeas">
+            </div>
+            <div class="product-info">
+                <h3>Kabuli Chickpeas</h3>
+                <p class="product-desc">Premium quality, 500g, ideal for curries & salads</p>
+                <div class="product-price">
+                    <span class="current-price">₹95</span>
+                </div>
+                <button class="add-to-cart">
+                    <i class="fas fa-shopping-cart"></i> Add to Cart
+                </button>
+            </div>
+        </div>
+
+        <!-- Grocery Item 15 - Fresh Carrots -->
+        <div class="product-card">
+            <div class="product-badge">Farm Fresh</div>
+            <div class="product-image">
+                <img src="Fresh Carrots.jpg" alt="Carrots">
+            </div>
+            <div class="product-info">
+                <h3>Fresh Carrots</h3>
+                <p class="product-desc">Sweet & crunchy, 500g bunch, rich in beta-carotene</p>
+                <div class="product-price">
+                    <span class="current-price">₹42</span>
+                </div>
+                <button class="add-to-cart">
+                    <i class="fas fa-shopping-cart"></i> Add to Cart
+                </button>
+            </div>
+        </div>
+
+        <!-- Grocery Item 16 - Whole Milk (1L) -->
+        <div class="product-card">
+            <div class="product-image">
+                <img src="Organic Whole Milk.jpg" alt="Whole Milk">
+            </div>
+            <div class="product-info">
+                <h3>Organic Whole Milk</h3>
+                <p class="product-desc">Fresh pasteurised, 1L tetra pack, creamy taste</p>
+                <div class="product-price">
+                    <span class="current-price">₹65</span>
+                </div>
+                <button class="add-to-cart">
+                    <i class="fas fa-shopping-cart"></i> Add to Cart
+                </button>
+            </div>
+        </div>
+
+        <!-- Grocery Item 17 - Apple Cider Vinegar -->
+        <div class="product-card">
+            <div class="product-badge">Wellness</div>
+            <div class="product-image">
+                <img src="Apple Cider Vinegar.jpg" alt="Apple Cider Vinegar">
+            </div>
+            <div class="product-info">
+                <h3>Apple Cider Vinegar</h3>
+                <p class="product-desc">With mother, unfiltered, 500ml, detox support</p>
+                <div class="product-price">
+                    <span class="current-price">₹165</span>
+                </div>
+                <button class="add-to-cart">
+                    <i class="fas fa-shopping-cart"></i> Add to Cart
+                </button>
+            </div>
+        </div>
+
+        <!-- Grocery Item 18 - Turmeric Powder -->
+        <div class="product-card">
+            <div class="product-image">
+                <img src="Lakadong Turmeric.jpg" alt="Turmeric Powder">
+            </div>
+            <div class="product-info">
+                <h3>Lakadong Turmeric</h3>
+                <p class="product-desc">High curcumin, pure & organic, 200gm pack</p>
+                <div class="product-price">
+                    <span class="current-price">₹135</span>
+                </div>
+                <button class="add-to-cart">
+                    <i class="fas fa-shopping-cart"></i> Add to Cart
+                </button>
+            </div>
+        </div>
+
+        <!-- Grocery Item 19 - Coconut Oil -->
+        <div class="product-card">
+            <div class="product-badge">Cold Pressed</div>
+            <div class="product-image">
+                <img src="Virgin Coconut Oil.jpg" alt="Coconut Oil">
+            </div>
+            <div class="product-info">
+                <h3>Virgin Coconut Oil</h3>
+                <p class="product-desc">Cold pressed, 300ml jar, hair & cooking essential</p>
+                <div class="product-price">
+                    <span class="current-price">₹190</span>
+                </div>
+                <button class="add-to-cart">
+                    <i class="fas fa-shopping-cart"></i> Add to Cart
+                </button>
+            </div>
+        </div>
+
+        <!-- Grocery Item 20 - Quinoa -->
+        <div class="product-card">
+            <div class="product-badge">Superfood</div>
+            <div class="product-image">
+                <img src="Quinoa.jpg" alt="Quinoa">
+            </div>
+            <div class="product-info">
+                <h3>White Quinoa</h3>
+                <p class="product-desc">Gluten-free, complete protein, 500g pouch</p>
+                <div class="product-price">
+                    <span class="current-price">₹260</span>
+                </div>
+                <button class="add-to-cart">
+                    <i class="fas fa-shopping-cart"></i> Add to Cart
+                </button>
+            </div>
+        </div>
+
+        <!-- Grocery Item 21 - Pasta (Whole Wheat) -->
+        <div class="product-card">
+            <div class="product-image">
+                <img src="Whole Wheat Penne.jpg" alt="Whole Wheat Pasta">
+            </div>
+            <div class="product-info">
+                <h3>Whole Wheat Penne</h3>
+                <p class="product-desc">Italian style, high fibre, 400g, quick meal</p>
+                <div class="product-price">
+                    <span class="current-price">₹110</span>
+                </div>
+                <button class="add-to-cart">
+                    <i class="fas fa-shopping-cart"></i> Add to Cart
+                </button>
+            </div>
+        </div>
+
+        <!-- Grocery Item 22 - Dark Chocolate -->
+        <div class="product-card">
+            <div class="product-badge">Sugar Free</div>
+            <div class="product-image">
+                <img src="Dark Chocolate.jpg" alt="Dark Chocolate">
+            </div>
+            <div class="product-info">
+                <h3>85% Dark Chocolate</h3>
+                <p class="product-desc">Organic, antioxidant rich, low sugar, 50g bar</p>
+                <div class="product-price">
+                    <span class="current-price">₹120</span>
+                </div>
+                <button class="add-to-cart">
+                    <i class="fas fa-shopping-cart"></i> Add to Cart
+                </button>
+            </div>
+        </div>
+
+        <!-- Grocery Item 23 - Peanut Chikki -->
+        <div class="product-card">
+            <div class="product-image">
+                <img src="Jaggery Peanut Chikki.jpg" alt="Peanut Chikki">
+            </div>
+            <div class="product-info">
+                <h3>Jaggery Peanut Chikki</h3>
+                <p class="product-desc">Traditional Indian brittle, 150g, energy booster</p>
+                <div class="product-price">
+                    <span class="current-price">₹55</span>
+                </div>
+                <button class="add-to-cart">
+                    <i class="fas fa-shopping-cart"></i> Add to Cart
+                </button>
+            </div>
+        </div>
+
+        <!-- Grocery Item 24 - Baby Diapers (eco friendly) -->
+        <div class="product-card">
+            <div class="product-badge">Baby Care</div>
+            <div class="product-image">
+                <img src="Pampers Pants.jpg" alt="Eco Diapers">
+            </div>
+            <div class="product-info">
+                <h3>Eco-Friendly Diapers</h3>
+                <p class="product-desc">Size M, super absorbent, chlorine free, pack of 10</p>
+                <div class="product-price">
+                    <span class="current-price">₹195</span>
+                </div>
+                <button class="add-to-cart">
+                    <i class="fas fa-shopping-cart"></i> Add to Cart
+                </button>
+            </div>
+        </div>
+        <div class="product-card">
+            <div class="product-badge">Fresh</div>
+            <div class="product-image">
+                <img src="Fresh Broccoli.jpg" alt="Fresh Broccoli">
+            </div>
+            <div class="product-info">
+                <h3>Fresh Broccoli</h3>
+                <p class="product-desc">Farm fresh, rich in vitamins, 500g head</p>
+                <div class="product-price"><span class="current-price">₹65</span></div>
+                <button class="add-to-cart"><i class="fas fa-shopping-cart"></i> Add to Cart</button>
+            </div>
+        </div>
+
+        <!-- 26. Red Bell Pepper -->
+        <div class="product-card">
+            <div class="product-image">
+                <img src="Red Bell Pepper.jpg" alt="Red Bell Pepper">
+            </div>
+            <div class="product-info">
+                <h3>Red Bell Pepper</h3>
+                <p class="product-desc">Sweet & crunchy, 2 pieces, antioxidant rich</p>
+                <div class="product-price"><span class="current-price">₹80</span></div>
+                <button class="add-to-cart"><i class="fas fa-shopping-cart"></i> Add to Cart</button>
+            </div>
+        </div>
+
+        <!-- 27. Cheddar Cheese Block -->
+        <div class="product-card">
+            <div class="product-badge">Dairy</div>
+            <div class="product-image">
+                <img src="Cheddar Cheese Block.jpg" alt="Cheddar Cheese">
+            </div>
+            <div class="product-info">
+                <h3>Cheddar Cheese Block</h3>
+                <p class="product-desc">200gm, creamy & rich, perfect for sandwiches</p>
+                <div class="product-price"><span class="current-price">₹145</span></div>
+                <button class="add-to-cart"><i class="fas fa-shopping-cart"></i> Add to Cart</button>
+            </div>
+        </div>
+
+        <!-- 28. Frozen Mixed Vegetables -->
+        <div class="product-card">
+            <div class="product-image">
+                <img src="Frozen Mixed Veggies.jpg" alt="Frozen Veggies">
+            </div>
+            <div class="product-info">
+                <h3>Frozen Mixed Veggies</h3>
+                <p class="product-desc">Peas, corn, carrots, beans, 500g pack</p>
+                <div class="product-price"><span class="current-price">₹99</span></div>
+                <button class="add-to-cart"><i class="fas fa-shopping-cart"></i> Add to Cart</button>
+            </div>
+        </div>
+
+        <!-- 29. Chia Seeds -->
+        <div class="product-card">
+            <div class="product-badge">Superfood</div>
+            <div class="product-image">
+                <img src="Chia Seeds.jpg" alt="Chia Seeds">
+            </div>
+            <div class="product-info">
+                <h3>Black Chia Seeds</h3>
+                <p class="product-desc">High omega-3, fibre rich, 200g pouch</p>
+                <div class="product-price"><span class="current-price">₹160</span></div>
+                <button class="add-to-cart"><i class="fas fa-shopping-cart"></i> Add to Cart</button>
+            </div>
+        </div>
+
+        <!-- 30. Coconut Water (Pack) -->
+        <div class="product-card">
+            <div class="product-image">
+                <img src="Coconut Water.jpg" alt="Coconut Water">
+            </div>
+            <div class="product-info">
+                <h3>Tender Coconut Water</h3>
+                <p class="product-desc">100% natural, 500ml pack, no added sugar</p>
+                <div class="product-price"><span class="current-price">₹75</span></div>
+                <button class="add-to-cart"><i class="fas fa-shopping-cart"></i> Add to Cart</button>
+            </div>
+        </div>
+
+        <!-- 31. Garlic (Fresh) -->
+        <div class="product-card">
+            <div class="product-badge">Fresh Produce</div>
+            <div class="product-image">
+                <img src="Garlic.jpg" alt="Garlic">
+            </div>
+            <div class="product-info">
+                <h3>Fresh Garlic Bulb</h3>
+                <p class="product-desc">Strong aromatic, 250gm, essential for cooking</p>
+                <div class="product-price"><span class="current-price">₹48</span></div>
+                <button class="add-to-cart"><i class="fas fa-shopping-cart"></i> Add to Cart</button>
+            </div>
+        </div>
+
+        <!-- 32. Ginger (Fresh) -->
+        <div class="product-card">
+            <div class="product-image">
+                <img src="Ginger.jpg" alt="Ginger">
+            </div>
+            <div class="product-info">
+                <h3>Fresh Ginger</h3>
+                <p class="product-desc">Juicy & pungent, 200gm, immunity booster</p>
+                <div class="product-price"><span class="current-price">₹35</span></div>
+                <button class="add-to-cart"><i class="fas fa-shopping-cart"></i> Add to Cart</button>
+            </div>
+        </div>
+
+        <!-- 33. Instant Coffee Powder -->
+        <div class="product-card">
+            <div class="product-badge">Beverage</div>
+            <div class="product-image">
+                <img src="Instant Coffee.jpg" alt="Coffee Powder">
+            </div>
+            <div class="product-info">
+                <h3>Premium Instant Coffee</h3>
+                <p class="product-desc">Rich aroma, 100g jar, classic blend</p>
+                <div class="product-price"><span class="current-price">₹195</span></div>
+                <button class="add-to-cart"><i class="fas fa-shopping-cart"></i> Add to Cart</button>
+            </div>
+        </div>
+
+        <!-- 34. Organic Tea (Darjeeling) -->
+        <div class="product-card">
+            <div class="product-image">
+                <img src="Darjeeling Organic Tea.jpg" alt="Tea Leaves">
+            </div>
+            <div class="product-info">
+                <h3>Darjeeling Organic Tea</h3>
+                <p class="product-desc">Loose leaf, 250gm, muscatel flavour</p>
+                <div class="product-price"><span class="current-price">₹210</span></div>
+                <button class="add-to-cart"><i class="fas fa-shopping-cart"></i> Add to Cart</button>
+            </div>
+        </div>
+
+        <!-- 35. Maple Syrup -->
+        <div class="product-card">
+            <div class="product-badge">Imported</div>
+            <div class="product-image">
+                <img src="Maple Syrup.jpg" alt="Maple Syrup">
+            </div>
+            <div class="product-info">
+                <h3>Pure Maple Syrup</h3>
+                <p class="product-desc">Grade A, 250ml, natural sweetener</p>
+                <div class="product-price"><span class="current-price">₹320</span></div>
+                <button class="add-to-cart"><i class="fas fa-shopping-cart"></i> Add to Cart</button>
+            </div>
+        </div>
+
+        <!-- 36. Chickpea Flour (Besan) -->
+        <div class="product-card">
+            <div class="product-image">
+                <img src="Chickpea Flour.jpg" alt="Chickpea Flour">
+            </div>
+            <div class="product-info">
+                <h3>Chickpea Flour (Besan)</h3>
+                <p class="product-desc">Fine quality, 1kg, gluten-free flour for snacks</p>
+                <div class="product-price"><span class="current-price">₹85</span></div>
+                <button class="add-to-cart"><i class="fas fa-shopping-cart"></i> Add to Cart</button>
+            </div>
+        </div>
+
+    </div>
+    </div>    
+</section>
+
+    <button id="topBtn" onclick="scrollToTop()">↑</button>
+
+</body>
+<!-- FOOTER -->
+<footer class="site-footer">
+    <div class="footer-container">
+        <!-- About Column -->
+        <div class="footer-col">
+            <h3>About FreshMart</h3>
+            <p>FreshMart is your one-stop online grocery store offering fresh produce, daily essentials, organic products, and household items at the best prices. We deliver quality and freshness right to your doorstep.</p>
+            <a href="about.html" class="footer-link">For More Details →</a>
+            <h4>Find Us On:</h4>
+            <div class="social-icons">
+                <a href="#" class="facebook"><i class="fab fa-facebook-f"></i></a>
+                <a href="#" class="youtube"><i class="fab fa-youtube"></i></a>
+                <a href="#" class="linkedin"><i class="fab fa-linkedin-in"></i></a>
+                <a href="#" class="instagram"><i class="fab fa-instagram"></i></a>
+                <a href="#" class="twitter"><i class="fab fa-twitter"></i></a>
+            </div>
+        </div>
+
+        <!-- Quick Links Column -->
+        <div class="footer-col">
+            <h3>Quick Links</h3>
+            <ul>
+                <li><a href="#">About Us</a></li>
+                <li><a href="#">Contact Us</a></li>
+                <li><a href="#">FAQs</a></li>
+                <li><a href="#">Blog</a></li>
+                <li><a href="#">Offers & Coupons</a></li>
+                <li><a href="#">FreshMart Careers</a></li>
+                <li><a href="#">Affiliate Program</a></li>
+                <li><a href="#">Bulk Orders</a></li>
+                <li><a href="#">Refund & Cancellation Policy</a></li>
+                <li><a href="#">Privacy Policy</a></li>
+                <li><a href="#">Terms & Conditions</a></li>
+                <li><a href="#">Shipping Policy</a></li>
+            </ul>
+        </div>
+
+        <!-- Customer Service Column -->
+        <div class="footer-col">
+            <h3>Customer Service</h3>
+            <ul>
+                <li><a href="#">24/7 Support</a></li>
+                <li><a href="#">Track Your Order</a></li>
+                <li><a href="#">Returns & Exchange</a></li>
+                <li><a href="#">Report an Issue</a></li>
+                <li><a href="#">Feedback</a></li>
+                <li><a href="#">Product Recall</a></li>
+                <li><a href="#">Safety Information</a></li>
+            </ul>
+            <a href="#" class="watch-live">LIVE CHAT SUPPORT</a>
+            <a href="#" class="appointment">Book a Callback</a>
+        </div>
+        
+        <!-- Download App Column -->
+        <div class="footer-col">
+            <h3>Download App</h3>
+            <div class="store-buttons">
+                <a href="https://play.google.com/store/apps/details?id=com.zeptoconsumerapp&pcampaignid=web_share">
+                    <img src="https://upload.wikimedia.org/wikipedia/commons/7/78/Google_Play_Store_badge_EN.svg" alt="Get it on Google Play">
+                </a>
+                <a href="https://apps.apple.com/in/app/zepto-groceries-in-minutes/id1575323645">
+                    <img src="https://upload.wikimedia.org/wikipedia/commons/3/3c/Download_on_the_App_Store_Badge.svg" alt="Download on the App Store">
+                </a>
+            </div>
+            <p style="margin-top: 1rem;"><i class="fas fa-truck"></i> Free delivery on orders above ₹500</p>
+            <p style="margin-top: 0.5rem;"><i class="fas fa-clock"></i> Same day delivery available</p>
+            <p style="margin-top: 0.5rem;"><i class="fas fa-shield-alt"></i> 100% Secure Payments</p>
+        </div>
+    </div>
+
+    <div class="footer-bottom">
+        <p>&copy; 2026 FreshMart. All Rights Reserved. | Designed with <i class="fas fa-heart" style="color: #f4a261;"></i> for fresh living</p>
+    </div>
+</footer>
+    
+<script>
+    // ===== STYLED LOGOUT POPUP FUNCTION =====
+    function showLogoutPopup() {
+        // Remove any existing popup
+        const existingPopup = document.querySelector('.logout-popup');
+        if (existingPopup) {
+            existingPopup.remove();
+        }
+        
+        // Create popup element
+        const popup = document.createElement('div');
+        popup.className = 'logout-popup';
+        popup.innerHTML = `
+            <div class="popup-content">
+                <i class="fas fa-check-circle"></i>
+                <h3>Successfully Logged Out!</h3>
+                <p class="popup-message">You have been logged out of your account.</p>
+                <p class="popup-redirect">Redirecting to homepage in 2 seconds...</p>
+                <div class="popup-progress">
+                    <div class="progress-bar"></div>
+                </div>
+            </div>
+        `;
+        
+        // Add popup to body
+        document.body.appendChild(popup);
+        
+        // Prevent scrolling on background
+        document.body.style.overflow = 'hidden';
+        
+        // Redirect after 2 seconds
+        setTimeout(() => {
+            popup.classList.add('fade-out');
+            
+            // Restore scrolling
+            document.body.style.overflow = '';
+            
+            // Remove popup and redirect after fade out
+            setTimeout(() => {
+                popup.remove();
+                window.location.href = "index.html";
+            }, 300);
+        }, 2000);
+    }
+
+    let topButton = document.getElementById("topBtn");
+
+    window.onscroll = function() {
+        if (document.body.scrollTop > 200 || document.documentElement.scrollTop > 200) {
+            topButton.style.display = "block";
+            topButton.style.animation = "fadeIn 0.3s ease";
+        } else {
+            topButton.style.display = "none";
+        }
+    };
+
+    function scrollToTop() {
+        window.scrollTo({
+            top: 0,
+            behavior: "smooth"
+        });
+    }
+
+    document.addEventListener("DOMContentLoaded", function() {
+        initializeApp();
+    });
+
+    function initializeApp() {
+        initializeNavbar();
+        initializeShoppingCart();
+    }
+
+    // ================= NAVBAR FUNCTIONALITY =================
+    function initializeNavbar() {
+        // Login/Logout functionality
+        const loginLink = document.getElementById("loginLink");
+        
+        if (loginLink) {
+            const isLoggedIn = localStorage.getItem("isLoggedIn") === "true";
+            
+            if (isLoggedIn) {
+                loginLink.textContent = "Logout";
+                loginLink.href = "#";
+                
+                const newLoginLink = loginLink.cloneNode(true);
+                loginLink.parentNode.replaceChild(newLoginLink, loginLink);
+                
+                newLoginLink.addEventListener("click", function(e) {
+                    e.preventDefault();
+                    localStorage.removeItem("isLoggedIn");
+                    localStorage.removeItem("savedCart");
+                    localStorage.removeItem("cartTotal");
+                    localStorage.removeItem("cartItems");
+                    localStorage.removeItem("currentUser");
+                    sessionStorage.removeItem("isLoggedIn");
+                    sessionStorage.removeItem("redirectAfterLogin");
+                    
+                    // Show styled popup instead of alert
+                    showLogoutPopup();
+                });
+            } else {
+                loginLink.textContent = "Login";
+                loginLink.href = "login.html";
+            }
+        }
+        
+        // Active page highlighting
+        const navLinks = document.querySelectorAll(".nav-right a");
+        const currentPage = window.location.pathname.split("/").pop();
+        
+        navLinks.forEach(link => {
+            const linkPage = link.getAttribute("href");
+            if (linkPage === currentPage) {
+                link.classList.add("active");
+            }
+        });
+    }
+
+    // ================= SHOPPING CART FUNCTIONALITY =================
+    function initializeShoppingCart() {
+        let total = 0;
+        let cart = [];
+
+        // Check if user is logged in
+        function isUserLoggedIn() {
+            return localStorage.getItem("isLoggedIn") === "true";
+        }
+
+        // Load cart from storage
+        function loadCartFromStorage() {
+            const savedCart = localStorage.getItem("savedCart");
+            if (savedCart && isUserLoggedIn()) {
+                cart = JSON.parse(savedCart);
+                updateCartUI();
+            }
+        }
+
+        // Save cart to storage
+        function saveCartToStorage() {
+            if (isUserLoggedIn()) {
+                localStorage.setItem("savedCart", JSON.stringify(cart));
+            }
+        }
+
+        // ===== CREATE SIDE CART =====
+        let sideCart = document.createElement("div");
+        sideCart.className = "side-cart";
+        sideCart.style.cssText = `
+            position: fixed;
+            top: 70px;
+            right: -350px;
+            width: 320px;
+            height: calc(100% - 70px);
+            background: white;
+            padding: 20px;
+            box-shadow: -5px 0 20px rgba(0,0,0,0.15);
+            overflow-y: auto;
+            z-index: 999;
+            transition: right 0.4s ease;
+            border-left: 1px solid #e0e7f0;
+        `;
+
+        let cartHeader = document.createElement("div");
+        cartHeader.className = "cart-header";
+        cartHeader.style.cssText = `
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid #154977;
+        `;
+        cartHeader.innerHTML = `
+            <h3 style="color: #154977;">Your Cart</h3>
+            <span class="cart-close" style="cursor: pointer; font-size: 24px; color: #C83438;">&times;</span>
+        `;
+
+        let cartTitle = document.createElement("h2");
+        cartTitle.style.cssText = `
+            text-align: center;
+            color: #154977;
+            font-size: 18px;
+            margin-bottom: 20px;
+        `;
+        cartTitle.innerText = "Total: ₹0";
+
+        let cartItemsContainer = document.createElement("div");
+        cartItemsContainer.className = "cart-items";
+
+        let checkoutBtn = document.createElement("button");
+        checkoutBtn.className = "checkout-btn";
+        checkoutBtn.style.cssText = `
+            width: 100%;
+            padding: 14px;
+            margin-top: 20px;
+            background: #28a745;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: 600;
+            font-size: 16px;
+            transition: all 0.3s ease;
+        `;
+        checkoutBtn.innerHTML = '<i class="fas fa-credit-card"></i> Proceed to Checkout';
+
+        sideCart.appendChild(cartHeader);
+        sideCart.appendChild(cartTitle);
+        sideCart.appendChild(cartItemsContainer);
+        sideCart.appendChild(checkoutBtn);
+        document.body.appendChild(sideCart);
+
+        // Close cart functionality
+        const closeCart = sideCart.querySelector('.cart-close');
+        closeCart.addEventListener('click', function() {
+            sideCart.style.right = '-350px';
+            document.querySelector('.shop-container').style.marginRight = '0';
+        });
+
+        // ===== UPDATE CART UI =====
+        function updateCartUI() {
+            cartItemsContainer.innerHTML = "";
+            total = 0;
+
+            cart.forEach(item => {
+                total += item.price * item.qty;
+
+                let itemDiv = document.createElement("div");
+                itemDiv.className = "cart-item";
+                itemDiv.style.cssText = `
+                    display: flex;
+                    align-items: center;
+                    gap: 10px;
+                    padding: 15px 0;
+                    border-bottom: 1px solid #e0e7f0;
+                `;
+
+                itemDiv.innerHTML = `
+                    <img src="${item.img}" width="60" height="60" style="object-fit: cover; border-radius: 8px;">
+                    <div style="flex: 1;">
+                        <strong style="color: #154977;">${item.name}</strong>
+                        <p style="color: #C83438; font-weight: bold;">₹${item.price}</p>
+                    </div>
+                    <div class="quantity-control" style="display: flex; align-items: center; gap: 8px;">
+                        <button class="qty-btn minus" style="width: 30px; height: 30px; border: 1px solid #154977; background: white; color: #154977; border-radius: 5px; cursor: pointer;">-</button>
+                        <span class="qty" style="min-width: 20px; text-align: center;">${item.qty}</span>
+                        <button class="qty-btn plus" style="width: 30px; height: 30px; border: 1px solid #154977; background: #154977; color: white; border-radius: 5px; cursor: pointer;">+</button>
+                    </div>
+                `;
+
+                cartItemsContainer.appendChild(itemDiv);
+
+                const plusBtn = itemDiv.querySelector(".plus");
+                const minusBtn = itemDiv.querySelector(".minus");
+                const qtySpan = itemDiv.querySelector(".qty");
+
+                plusBtn.onclick = () => {
+                    item.qty++;
+                    qtySpan.innerText = item.qty;
+                    updateCartUI();
+                };
+
+                minusBtn.onclick = () => {
+                    item.qty--;
+                    if (item.qty <= 0) {
+                        cart = cart.filter(c => c.name !== item.name);
+                    }
+                    updateCartUI();
+                };
+            });
+
+            cartTitle.innerText = "Total: ₹" + total;
+
+            if (cart.length > 0) {
+                sideCart.style.right = "0";
+                document.querySelector(".shop-container").style.marginRight = "340px";
+            } else {
+                sideCart.style.right = "-350px";
+                document.querySelector(".shop-container").style.marginRight = "0";
+            }
+
+            saveCartToStorage();
+        }
+
+        // ===== ADD TO CART BUTTONS WITH LOGIN CHECK =====
+        const buttons = document.querySelectorAll(".add-to-cart");
+
+        buttons.forEach(button => {
+            button.addEventListener("click", function() {
+                if (!isUserLoggedIn()) {
+                    sessionStorage.setItem("redirectAfterLogin", "shopping.html");
+                    
+                    // Show login required popup instead of alert
+                    const loginPopup = document.createElement('div');
+                    loginPopup.className = 'logout-popup';
+                    loginPopup.innerHTML = `
+                        <div class="popup-content">
+                            <i class="fas fa-exclamation-triangle" style="color: #dc3545;"></i>
+                            <h3>Login Required</h3>
+                            <p class="popup-message">Please login first to add items to cart!</p>
+                            <p class="popup-redirect">Redirecting to login page in 2 seconds...</p>
+                            <div class="popup-progress">
+                                <div class="progress-bar"></div>
+                            </div>
+                        </div>
+                    `;
+                    
+                    document.body.appendChild(loginPopup);
+                    document.body.style.overflow = 'hidden';
+                    
+                    setTimeout(() => {
+                        loginPopup.classList.add('fade-out');
+                        document.body.style.overflow = '';
+                        setTimeout(() => {
+                            loginPopup.remove();
+                            window.location.href = "login.html";
+                        }, 300);
+                    }, 2000);
+                    
+                    return;
+                }
+
+                const card = this.closest(".product-card");
+                const name = card.querySelector("h3").innerText;
+                const price = parseInt(card.querySelector(".current-price").innerText.replace("₹", ""));
+                const img = card.querySelector("img").src;
+
+                let existingItem = cart.find(item => item.name === name);
+                if (existingItem) {
+                    existingItem.qty++;
+                } else {
+                    cart.push({ name, price, qty: 1, img });
+                }
+
+                updateCartUI();
+                
+                // Show notification
+                const notification = document.createElement("div");
+                notification.style.cssText = `
+                    position: fixed;
+                    top: 80px;
+                    right: 20px;
+                    background: #28a745;
+                    color: white;
+                    padding: 12px 24px;
+                    border-radius: 30px;
+                    box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+                    z-index: 9999;
+                    animation: slideInRight 0.3s ease;
+                `;
+                notification.innerHTML = `<i class="fas fa-check-circle"></i> ${name} added to cart!`;
+                document.body.appendChild(notification);
+                
+                setTimeout(() => {
+                    notification.remove();
+                }, 2000);
+            });
+        });
+
+        // ===== CHECKOUT WITH LOGIN CHECK =====
+        checkoutBtn.addEventListener("click", function() {
+            if (!isUserLoggedIn()) {
+                sessionStorage.setItem("redirectAfterLogin", "shopping.html");
+                
+                // Show login required popup instead of alert
+                const loginPopup = document.createElement('div');
+                loginPopup.className = 'logout-popup';
+                loginPopup.innerHTML = `
+                    <div class="popup-content">
+                        <i class="fas fa-exclamation-triangle" style="color: #dc3545;"></i>
+                        <h3>Login Required</h3>
+                        <p class="popup-message">Please login first to proceed with checkout!</p>
+                        <p class="popup-redirect">Redirecting to login page in 2 seconds...</p>
+                        <div class="popup-progress">
+                            <div class="progress-bar"></div>
+                        </div>
+                    </div>
+                `;
+                
+                document.body.appendChild(loginPopup);
+                document.body.style.overflow = 'hidden';
+                
+                setTimeout(() => {
+                    loginPopup.classList.add('fade-out');
+                    document.body.style.overflow = '';
+                    setTimeout(() => {
+                        loginPopup.remove();
+                        window.location.href = "login.html";
+                    }, 300);
+                }, 2000);
+                
+                return;
+            }
+
+            if (cart.length > 0) {
+                localStorage.setItem("cartTotal", total);
+                localStorage.setItem("cartItems", JSON.stringify(cart));
+                window.location.href = "payment.html";
+            } else {
+                // Show empty cart popup
+                const emptyPopup = document.createElement('div');
+                emptyPopup.className = 'logout-popup';
+                emptyPopup.innerHTML = `
+                    <div class="popup-content">
+                        <i class="fas fa-exclamation-triangle" style="color: #dc3545;"></i>
+                        <h3>Empty Cart</h3>
+                        <p class="popup-message">Your cart is empty! Please add items.</p>
+                        <div class="popup-progress">
+                            <div class="progress-bar"></div>
+                        </div>
+                    </div>
+                `;
+                
+                document.body.appendChild(emptyPopup);
+                document.body.style.overflow = 'hidden';
+                
+                setTimeout(() => {
+                    emptyPopup.classList.add('fade-out');
+                    document.body.style.overflow = '';
+                    setTimeout(() => {
+                        emptyPopup.remove();
+                    }, 300);
+                }, 2000);
+            }
+        });
+
+        // Initialize cart
+        loadCartFromStorage();
+
+        // Add animation styles if not already present
+        const style = document.createElement("style");
+        style.textContent = `
+            @keyframes slideInRight {
+                from {
+                    transform: translateX(100%);
+                    opacity: 0;
+                }
+                to {
+                    transform: translateX(0);
+                    opacity: 1;
+                }
+            }
+        `;
+        document.head.appendChild(style);
+    }
+    // In checkout/payment process
+const currentUser = JSON.parse(localStorage.getItem("currentUser"));
+
+const newOrder = {
+    orderId: "ORD" + Date.now() + Math.floor(Math.random() * 1000),
+    customerName: tempName,
+    customerPhone: currentUser?.phone || "Not provided",
+    customerEmail: currentUser?.email || "Not provided",
+    // ... rest of order data
+};
+</script>
+<script>
+document.addEventListener("DOMContentLoaded", function() {
+    updateNavbarProfile();
+});
+
+function updateNavbarProfile() {
+    const loginLink = document.getElementById("loginLink");
+    const profileLink = document.getElementById("profileLink");
+    const profileInitial = document.getElementById("profileInitial");
+    
+    const isLoggedIn = localStorage.getItem("isLoggedIn") === "true";
+    const currentUser = JSON.parse(localStorage.getItem("currentUser"));
+    
+    if (loginLink && profileLink && profileInitial) {
+        if (isLoggedIn && currentUser) {
+            loginLink.style.display = "none";
+            profileLink.style.display = "flex";
+            const initial = (currentUser.name || "U").charAt(0).toUpperCase();
+            profileInitial.textContent = initial;
+        } else {
+            loginLink.style.display = "inline-block";
+            profileLink.style.display = "none";
+        }
+    }
+}
+</script>
+</html>
